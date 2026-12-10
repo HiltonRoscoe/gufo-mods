@@ -1,0 +1,472 @@
+@prefix mods: <https://hiltonroscoe.com/ns/gufo/mods#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix dct: <http://purl.org/dc/terms/> .
+
+<https://hiltonroscoe.com/ns/gufo/mods#language> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/mods#> ;
+    dc:title "gUFO-MODS and MARCXML language"@en ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/legalcode> ;
+    rdfs:comment """
+        Domain module for MODS 3.8 and MARCXML 1.2.
+        Reference decisions, before any domain axiom.
+
+        Import the spine only. The spine imports gUFO and markup.
+        Do not import XML, XSD structures, XSD datatypes, XLink, XSLT, URI, or BCP 47.
+        Do not subclass a class from those ontologies.
+        markup:alignsWith is used only in alignment.ttl. It is not redeclared here.
+        Citation records live in citations.ttl. This module does not import the citation vocabulary.
+
+        T2, citation only, because an ontology exists and the cited edition is not the modeled edition.
+        XML: the guidelines name XML and the W3C without dating XML 1.0 Fifth Edition of 26 November 2008.
+        XSD structures and datatypes: the guidelines name the W3C XML schema language without dating
+        the 5 April 2012 editions.
+        XLink: xlink:href is recommended for a direct content link, without an XLink 1.1 date
+        and without requiring an xlink type.
+        XSLT: a stylesheet may be written, without dating XSLT 3.0 of 8 June 2017.
+        A MODS record is a bibliographic record, and container elements avoid mixed content.
+        That is why a MODS element is not a subclass of the XML element class.
+
+        T4, referenced publications, no classes for the cited document.
+        MARC 21 bibliographic format. ISO 2709, whose directory lengths are dropped in the XML.
+        The IANA language-subtag registry. W3C NOTE-datetime, named for w3cdtf.
+        METS, an example host, not a requirement of a MODS record.
+        HTML is a contrast with XML in the guidelines, not a cited edition.
+
+        T1 shared owners do not apply. This specification is not a grove, an XDM, XPath functions,
+        or a serialization of those.
+        No class is named for a language tag, a date grammar, a MARC tag, or a URI.
+        Authority values are not an enumeration: MODS 3.8 removed controlled-list restrictions.
+        Schema order is not display order. Nested XSD particles are not OWL subclass axioms.
+        A closed token set that a pinned page states is an enumeration of abstract individuals.
+    """@en .
+
+mods:ModsLanguage a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:FormalLanguage ;
+    owl:disjointWith mods:MarcXmlLanguage, markup:NormativePublication ;
+    rdfs:label "MODS language"@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. The rule-set of MODS 3.8: an XML schema for a bibliographic element set, derived from MARC 21, with language-based tags. A publication that states the rules is an object, and this language is not that publication."@en .
+mods:MarcXmlLanguage a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:FormalLanguage ;
+    owl:disjointWith markup:NormativePublication ;
+    rdfs:label "MARCXML language"@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. The rule-set of the MARCXML schema. Leader and control-field text are data strings. A data field has tag and indicator attributes and subfield children. Directory lengths from ISO 2709 are not part of this language. The schema does not enumerate MARC tags."@en .
+mods:ModsElement a owl:Class, gufo:Kind ;
+    rdfs:subClassOf gufo:FunctionalComplex ;
+    owl:disjointWith mods:MarcXmlElement ;
+    rdfs:label "MODS element"@en ;
+    rdfs:comment "Particular: object (functional complex). Stereotype: Kind. An element of a MODS record. A container holds child elements and does not mix character data with those children. This class is not a subclass of the XML element class."@en .
+mods:MarcXmlElement a owl:Class, gufo:Kind ;
+    rdfs:subClassOf gufo:FunctionalComplex ;
+    rdfs:label "MARCXML element"@en ;
+    rdfs:comment "Particular: object (functional complex). Stereotype: Kind. An element of a MARCXML record. This class is not a subclass of the XML element class."@en .
+mods:ModsRecord a owl:Class, gufo:SubKind ;
+    rdfs:subClassOf mods:ModsElement ;
+    rdfs:label "MODS record"@en ;
+    rdfs:comment "Particular: object (functional complex). Stereotype: SubKind. The mods root element, a bibliographic record. No particular child is required. At least one child element is required. recordInfo occurs at most once. Other top-level elements may repeat. Schema order is not display order."@en .
+mods:ModsRecord rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty mods:hasModsElement ;
+        owl:minCardinality "1"^^xsd:nonNegativeInteger
+    ] ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty mods:hasRecordInfo ;
+        owl:maxCardinality "1"^^xsd:nonNegativeInteger
+    ] ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty mods:hasModsElement ;
+        owl:onClass mods:recordInfo ;
+        owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger
+    ] .
+
+mods:MarcXmlRecord a owl:Class, gufo:SubKind ;
+    rdfs:subClassOf mods:MarcXmlElement ;
+    owl:disjointWith mods:ModsRecord ;
+    rdfs:label "MARCXML record"@en ;
+    rdfs:comment "Particular: object (functional complex). Stereotype: SubKind. The record element. The pinned schema makes the field sequence optional, so a leader is not required by a cardinality. When the type attribute is present, its value is a MarcRecordType."@en .
+mods:ModsCollection a owl:Class, gufo:Kind ;
+    rdfs:subClassOf gufo:Collection ;
+    owl:disjointWith mods:MarcXmlCollection ;
+    rdfs:label "MODS collection"@en ;
+    rdfs:comment "Particular: object (collection). Stereotype: Kind. The modsCollection element, a collection of MODS records. It is not a functional complex of bibliographic elements."@en .
+mods:MarcXmlCollection a owl:Class, gufo:Kind ;
+    rdfs:subClassOf gufo:Collection ;
+    rdfs:label "MARCXML collection"@en ;
+    rdfs:comment "Particular: object (collection). Stereotype: Kind. The collection element, a collection of MARCXML records."@en .
+mods:TopLevelElementType a owl:Class, gufo:Type ;
+    rdfs:label "top-level element type"@en ;
+    rdfs:comment "Powertype. gufo:Type only, with no endurant stereotype. It categorizes ModsElement. Each specific type is an instance of this class and a subclass of ModsElement. The individuals are the twenty elements subordinate to mods. The mods and modsCollection roots are not in the set. gufo:partitions is not used, because a nested element is not one top-level type."@en .
+mods:TopLevelElementType gufo:categorizes mods:ModsElement ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:oneOf ( mods:titleInfo mods:name mods:typeOfResource mods:genre mods:originInfo mods:language mods:physicalDescription mods:abstract mods:tableOfContents mods:targetAudience mods:note mods:subject mods:classification mods:relatedItem mods:identifier mods:location mods:accessCondition mods:part mods:extension mods:recordInfo )
+    ] .
+
+[ a owl:AllDisjointClasses ; owl:members ( mods:titleInfo mods:name mods:typeOfResource mods:genre mods:originInfo mods:language mods:physicalDescription mods:abstract mods:tableOfContents mods:targetAudience mods:note mods:subject mods:classification mods:relatedItem mods:identifier mods:location mods:accessCondition mods:part mods:extension mods:recordInfo ) ] .
+
+[ a owl:AllDifferent ; owl:members ( mods:titleInfo mods:name mods:typeOfResource mods:genre mods:originInfo mods:language mods:physicalDescription mods:abstract mods:tableOfContents mods:targetAudience mods:note mods:subject mods:classification mods:relatedItem mods:identifier mods:location mods:accessCondition mods:part mods:extension mods:recordInfo ) ] .
+
+mods:titleInfo a owl:Class, mods:TopLevelElementType, gufo:SubKind ;
+    rdfs:subClassOf mods:ModsElement ;
+    rdfs:label "titleInfo"@en ;
+    rdfs:comment "Particular: object (functional complex). Stereotype: SubKind. A top-level MODS element. Both punning facets are asserted: an instance of TopLevelElementType and a subclass of ModsElement. Nested particles under titleInfo are not separate classes."@en .
+mods:name a owl:Class, mods:TopLevelElementType, gufo:SubKind ;
+    rdfs:subClassOf mods:ModsElement ;
+    rdfs:label "name"@en ;
+    rdfs:comment "Particular: object (functional complex). Stereotype: SubKind. A top-level MODS element. Both punning facets are asserted: an instance of TopLevelElementType and a subclass of ModsElement. Nested particles under name are not separate classes."@en .
+mods:typeOfResource a owl:Class, mods:TopLevelElementType, gufo:SubKind ;
+    rdfs:subClassOf mods:ModsElement ;
+    rdfs:label "typeOfResource"@en ;
+    rdfs:comment "Particular: object (functional complex). Stereotype: SubKind. A top-level MODS element. Both punning facets are asserted: an instance of TopLevelElementType and a subclass of ModsElement. Nested particles under typeOfResource are not separate classes."@en .
+mods:genre a owl:Class, mods:TopLevelElementType, gufo:SubKind ;
+    rdfs:subClassOf mods:ModsElement ;
+    rdfs:label "genre"@en ;
+    rdfs:comment "Particular: object (functional complex). Stereotype: SubKind. A top-level MODS element. Both punning facets are asserted: an instance of TopLevelElementType and a subclass of ModsElement. Nested particles under genre are not separate classes."@en .
+mods:originInfo a owl:Class, mods:TopLevelElementType, gufo:SubKind ;
+    rdfs:subClassOf mods:ModsElement ;
+    rdfs:label "originInfo"@en ;
+    rdfs:comment "Particular: object (functional complex). Stereotype: SubKind. A top-level MODS element. Both punning facets are asserted: an instance of TopLevelElementType and a subclass of ModsElement. Nested particles under originInfo are not separate classes."@en .
+mods:language a owl:Class, mods:TopLevelElementType, gufo:SubKind ;
+    rdfs:subClassOf mods:ModsElement ;
+    rdfs:label "language"@en ;
+    rdfs:comment "Particular: object (functional complex). Stereotype: SubKind. A top-level MODS element. Both punning facets are asserted: an instance of TopLevelElementType and a subclass of ModsElement. Nested particles under language are not separate classes."@en .
+mods:physicalDescription a owl:Class, mods:TopLevelElementType, gufo:SubKind ;
+    rdfs:subClassOf mods:ModsElement ;
+    rdfs:label "physicalDescription"@en ;
+    rdfs:comment "Particular: object (functional complex). Stereotype: SubKind. A top-level MODS element. Both punning facets are asserted: an instance of TopLevelElementType and a subclass of ModsElement. Nested particles under physicalDescription are not separate classes."@en .
+mods:abstract a owl:Class, mods:TopLevelElementType, gufo:SubKind ;
+    rdfs:subClassOf mods:ModsElement ;
+    rdfs:label "abstract"@en ;
+    rdfs:comment "Particular: object (functional complex). Stereotype: SubKind. A top-level MODS element. Both punning facets are asserted: an instance of TopLevelElementType and a subclass of ModsElement. Nested particles under abstract are not separate classes."@en .
+mods:tableOfContents a owl:Class, mods:TopLevelElementType, gufo:SubKind ;
+    rdfs:subClassOf mods:ModsElement ;
+    rdfs:label "tableOfContents"@en ;
+    rdfs:comment "Particular: object (functional complex). Stereotype: SubKind. A top-level MODS element. Both punning facets are asserted: an instance of TopLevelElementType and a subclass of ModsElement. Nested particles under tableOfContents are not separate classes."@en .
+mods:targetAudience a owl:Class, mods:TopLevelElementType, gufo:SubKind ;
+    rdfs:subClassOf mods:ModsElement ;
+    rdfs:label "targetAudience"@en ;
+    rdfs:comment "Particular: object (functional complex). Stereotype: SubKind. A top-level MODS element. Both punning facets are asserted: an instance of TopLevelElementType and a subclass of ModsElement. Nested particles under targetAudience are not separate classes."@en .
+mods:note a owl:Class, mods:TopLevelElementType, gufo:SubKind ;
+    rdfs:subClassOf mods:ModsElement ;
+    rdfs:label "note"@en ;
+    rdfs:comment "Particular: object (functional complex). Stereotype: SubKind. A top-level MODS element. Both punning facets are asserted: an instance of TopLevelElementType and a subclass of ModsElement. Nested particles under note are not separate classes."@en .
+mods:subject a owl:Class, mods:TopLevelElementType, gufo:SubKind ;
+    rdfs:subClassOf mods:ModsElement ;
+    rdfs:label "subject"@en ;
+    rdfs:comment "Particular: object (functional complex). Stereotype: SubKind. A top-level MODS element. Both punning facets are asserted: an instance of TopLevelElementType and a subclass of ModsElement. Nested particles under subject are not separate classes."@en .
+mods:classification a owl:Class, mods:TopLevelElementType, gufo:SubKind ;
+    rdfs:subClassOf mods:ModsElement ;
+    rdfs:label "classification"@en ;
+    rdfs:comment "Particular: object (functional complex). Stereotype: SubKind. A top-level MODS element. Both punning facets are asserted: an instance of TopLevelElementType and a subclass of ModsElement. Nested particles under classification are not separate classes."@en .
+mods:relatedItem a owl:Class, mods:TopLevelElementType, gufo:SubKind ;
+    rdfs:subClassOf mods:ModsElement ;
+    rdfs:label "relatedItem"@en ;
+    rdfs:comment "Particular: object (functional complex). Stereotype: SubKind. A top-level MODS element. Both punning facets are asserted: an instance of TopLevelElementType and a subclass of ModsElement. Nested particles under relatedItem are not separate classes."@en .
+mods:identifier a owl:Class, mods:TopLevelElementType, gufo:SubKind ;
+    rdfs:subClassOf mods:ModsElement ;
+    rdfs:label "identifier"@en ;
+    rdfs:comment "Particular: object (functional complex). Stereotype: SubKind. A top-level MODS element. Both punning facets are asserted: an instance of TopLevelElementType and a subclass of ModsElement. Nested particles under identifier are not separate classes."@en .
+mods:location a owl:Class, mods:TopLevelElementType, gufo:SubKind ;
+    rdfs:subClassOf mods:ModsElement ;
+    rdfs:label "location"@en ;
+    rdfs:comment "Particular: object (functional complex). Stereotype: SubKind. A top-level MODS element. Both punning facets are asserted: an instance of TopLevelElementType and a subclass of ModsElement. Nested particles under location are not separate classes."@en .
+mods:accessCondition a owl:Class, mods:TopLevelElementType, gufo:SubKind ;
+    rdfs:subClassOf mods:ModsElement ;
+    rdfs:label "accessCondition"@en ;
+    rdfs:comment "Particular: object (functional complex). Stereotype: SubKind. A top-level MODS element. Both punning facets are asserted: an instance of TopLevelElementType and a subclass of ModsElement. Nested particles under accessCondition are not separate classes."@en .
+mods:part a owl:Class, mods:TopLevelElementType, gufo:SubKind ;
+    rdfs:subClassOf mods:ModsElement ;
+    rdfs:label "part"@en ;
+    rdfs:comment "Particular: object (functional complex). Stereotype: SubKind. A top-level MODS element. Both punning facets are asserted: an instance of TopLevelElementType and a subclass of ModsElement. Nested particles under part are not separate classes."@en .
+mods:extension a owl:Class, mods:TopLevelElementType, gufo:SubKind ;
+    rdfs:subClassOf mods:ModsElement ;
+    rdfs:label "extension"@en ;
+    rdfs:comment "Particular: object (functional complex). Stereotype: SubKind. A top-level MODS element. Both punning facets are asserted: an instance of TopLevelElementType and a subclass of ModsElement. Nested particles under extension are not separate classes."@en .
+mods:recordInfo a owl:Class, mods:TopLevelElementType, gufo:SubKind ;
+    rdfs:subClassOf mods:ModsElement ;
+    rdfs:label "recordInfo"@en ;
+    rdfs:comment "Particular: object (functional complex). Stereotype: SubKind. A top-level MODS element. Both punning facets are asserted: an instance of TopLevelElementType and a subclass of ModsElement. Nested particles under recordInfo are not separate classes."@en .
+mods:MarcLeader a owl:Class, gufo:SubKind ;
+    rdfs:subClassOf mods:MarcXmlElement ;
+    rdfs:label "MARC leader"@en ;
+    rdfs:comment "Particular: object (functional complex). Stereotype: SubKind. The leader element. Its character data is a FieldText quality, not a literal on the element."@en .
+mods:MarcControlField a owl:Class, gufo:SubKind ;
+    rdfs:subClassOf mods:MarcXmlElement ;
+    rdfs:label "MARC control field"@en ;
+    rdfs:comment "Particular: object (functional complex). Stereotype: SubKind. A control field. The tag attribute is not a closed list. The field text is a FieldText quality."@en .
+mods:MarcDataField a owl:Class, gufo:SubKind ;
+    rdfs:subClassOf mods:MarcXmlElement ;
+    rdfs:label "MARC data field"@en ;
+    rdfs:comment "Particular: object (functional complex). Stereotype: SubKind. A data field, with tag and indicator attributes and subfield children. Tags are not an OWL enumeration."@en .
+mods:MarcSubfield a owl:Class, gufo:SubKind ;
+    rdfs:subClassOf mods:MarcXmlElement ;
+    rdfs:label "MARC subfield"@en ;
+    rdfs:comment "Particular: object (functional complex). Stereotype: SubKind. A subfield. The code attribute is not a closed list in the pinned schema. The text is a FieldText quality."@en .
+mods:FieldText a owl:Class, gufo:Kind ;
+    rdfs:subClassOf gufo:Quality ;
+    rdfs:label "field text"@en ;
+    rdfs:comment "Particular: quality. Stereotype: Kind. The character string of a leader, a control field, or a subfield. The element is not the value. mods:fieldText is a subproperty of gufo:hasQualityValue."@en .
+mods:MarcRecordType a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "MARC record type"@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. The closed set of values of the MARCXML record type attribute."@en ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:oneOf ( mods:bibliographicRecord mods:authorityRecord mods:holdingsRecord mods:classificationRecord mods:communityRecord )
+    ] .
+
+mods:bibliographicRecord a mods:MarcRecordType ;
+    rdfs:label "bibliographicRecord"@en .
+mods:authorityRecord a mods:MarcRecordType ;
+    rdfs:label "authorityRecord"@en .
+mods:holdingsRecord a mods:MarcRecordType ;
+    rdfs:label "holdingsRecord"@en .
+mods:classificationRecord a mods:MarcRecordType ;
+    rdfs:label "classificationRecord"@en .
+mods:communityRecord a mods:MarcRecordType ;
+    rdfs:label "communityRecord"@en .
+
+[ a owl:AllDifferent ; owl:members ( mods:bibliographicRecord mods:authorityRecord mods:holdingsRecord mods:classificationRecord mods:communityRecord ) ] .
+
+mods:MarcValidationLevel a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "MARC validation level"@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. The three levels of the external validation tool: XML schema, MARC tagging, and record content. The tool is not a class. The check is the event SchemaValidation."@en ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:oneOf ( mods:xmlSchemaLevel mods:marcTaggingLevel mods:marcContentLevel )
+    ] .
+
+mods:xmlSchemaLevel a mods:MarcValidationLevel ;
+    rdfs:label "xmlSchemaLevel"@en .
+mods:marcTaggingLevel a mods:MarcValidationLevel ;
+    rdfs:label "marcTaggingLevel"@en .
+mods:marcContentLevel a mods:MarcValidationLevel ;
+    rdfs:label "marcContentLevel"@en .
+
+[ a owl:AllDifferent ; owl:members ( mods:xmlSchemaLevel mods:marcTaggingLevel mods:marcContentLevel ) ] .
+
+mods:ModsAttribute a owl:Class, gufo:Kind ;
+    rdfs:subClassOf gufo:IntrinsicMode ;
+    rdfs:label "MODS attribute"@en ;
+    rdfs:comment "Particular: intrinsic mode. Stereotype: Kind. An attribute on a MODS element. The attribute does not carry the literal. A closed value set is an abstract enumeration. An open value is not a class."@en .
+mods:LanguageAttribute a owl:Class, gufo:SubKind ;
+    rdfs:subClassOf mods:ModsAttribute ;
+    rdfs:label "language attribute"@en ;
+    rdfs:comment "Particular: intrinsic mode. Stereotype: SubKind. A language-related attribute. Script and transliteration values are not closed lists."@en .
+mods:LangAttribute a owl:Class, gufo:SubKind ;
+    rdfs:subClassOf mods:LanguageAttribute ;
+    rdfs:label "lang attribute"@en ;
+    rdfs:comment "Particular: intrinsic mode. Stereotype: SubKind. The MODS lang attribute. It is not xml:lang."@en .
+mods:XmlLangAttribute a owl:Class, gufo:SubKind ;
+    rdfs:subClassOf mods:LanguageAttribute ;
+    rdfs:label "xml:lang attribute"@en ;
+    rdfs:comment "Particular: intrinsic mode. Stereotype: SubKind. The xml:lang attribute. Values follow the IANA language-subtag registry, which is not a class and not a dated edition."@en .
+mods:DateAttribute a owl:Class, gufo:SubKind ;
+    rdfs:subClassOf mods:ModsAttribute ;
+    rdfs:label "date attribute"@en ;
+    rdfs:comment "Particular: intrinsic mode. Stereotype: SubKind. An attribute on a date element. The calendar name is not a closed list."@en .
+mods:EncodingAttribute a owl:Class, gufo:SubKind ;
+    rdfs:subClassOf mods:DateAttribute ;
+    rdfs:label "encoding attribute"@en ;
+    rdfs:comment "Particular: intrinsic mode. Stereotype: SubKind. The encoding attribute. Its value is a DateEncoding. The date grammars those tokens name are not imported."@en .
+mods:PointAttribute a owl:Class, gufo:SubKind ;
+    rdfs:subClassOf mods:DateAttribute ;
+    rdfs:label "point attribute"@en ;
+    rdfs:comment "Particular: intrinsic mode. Stereotype: SubKind. The point attribute. Its value is a DatePoint. Absent point means a single date, so the attribute is optional."@en .
+mods:QualifierAttribute a owl:Class, gufo:SubKind ;
+    rdfs:subClassOf mods:DateAttribute ;
+    rdfs:label "qualifier attribute"@en ;
+    rdfs:comment "Particular: intrinsic mode. Stereotype: SubKind. The qualifier attribute. Its value is a DateQualifier."@en .
+mods:KeyDateAttribute a owl:Class, gufo:SubKind ;
+    rdfs:subClassOf mods:DateAttribute ;
+    rdfs:label "key date attribute"@en ;
+    rdfs:comment "Particular: intrinsic mode. Stereotype: SubKind. The keyDate attribute. The only value is yes, so the mode is the flag. Which date is key depends on the application."@en .
+mods:DateEncoding a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "date encoding"@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. The closed set of encoding tokens: w3cdtf, iso8601, marc, edtf, and temper. NOTE-datetime, ISO 8601, MARC 21, and the temper draft are not imported."@en ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:oneOf ( mods:encodingW3cdtf mods:encodingIso8601 mods:encodingMarc mods:encodingEdtf mods:encodingTemper )
+    ] .
+
+mods:encodingW3cdtf a mods:DateEncoding ;
+    rdfs:label "encodingW3cdtf"@en .
+mods:encodingIso8601 a mods:DateEncoding ;
+    rdfs:label "encodingIso8601"@en .
+mods:encodingMarc a mods:DateEncoding ;
+    rdfs:label "encodingMarc"@en .
+mods:encodingEdtf a mods:DateEncoding ;
+    rdfs:label "encodingEdtf"@en .
+mods:encodingTemper a mods:DateEncoding ;
+    rdfs:label "encodingTemper"@en .
+
+[ a owl:AllDifferent ; owl:members ( mods:encodingW3cdtf mods:encodingIso8601 mods:encodingMarc mods:encodingEdtf mods:encodingTemper ) ] .
+
+mods:DatePoint a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "date point"@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. The closed set of point tokens: start and end."@en ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:oneOf ( mods:pointStart mods:pointEnd )
+    ] .
+
+mods:pointStart a mods:DatePoint ;
+    rdfs:label "pointStart"@en .
+mods:pointEnd a mods:DatePoint ;
+    rdfs:label "pointEnd"@en .
+
+[ a owl:AllDifferent ; owl:members ( mods:pointStart mods:pointEnd ) ] .
+
+mods:DateQualifier a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "date qualifier"@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. The closed set of qualifier tokens: approximate, inferred, and questionable."@en ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:oneOf ( mods:qualifierApproximate mods:qualifierInferred mods:qualifierQuestionable )
+    ] .
+
+mods:qualifierApproximate a mods:DateQualifier ;
+    rdfs:label "qualifierApproximate"@en .
+mods:qualifierInferred a mods:DateQualifier ;
+    rdfs:label "qualifierInferred"@en .
+mods:qualifierQuestionable a mods:DateQualifier ;
+    rdfs:label "qualifierQuestionable"@en .
+
+[ a owl:AllDifferent ; owl:members ( mods:qualifierApproximate mods:qualifierInferred mods:qualifierQuestionable ) ] .
+
+mods:LinkingAttribute a owl:Class, gufo:SubKind ;
+    rdfs:subClassOf mods:ModsAttribute ;
+    rdfs:label "linking attribute"@en ;
+    rdfs:comment "Particular: intrinsic mode. Stereotype: SubKind. An attribute used to link elements. ID and IDREF uniqueness is not restated."@en .
+mods:XlinkHref a owl:Class, gufo:SubKind ;
+    rdfs:subClassOf mods:LinkingAttribute ;
+    rdfs:label "xlink:href"@en ;
+    rdfs:comment "Particular: intrinsic mode. Stereotype: SubKind. The xlink:href attribute on an ordinary MODS element. It aligns with the XLink href attribute and is not a subclass of it. An xlink type is not required."@en .
+mods:AuthorityAttribute a owl:Class, gufo:SubKind ;
+    rdfs:subClassOf mods:ModsAttribute ;
+    rdfs:label "authority attribute"@en ;
+    rdfs:comment "Particular: intrinsic mode. Stereotype: SubKind. An authority, authorityURI, or valueURI attribute. MODS 3.8 does not close the authority values, so they are not an enumeration."@en .
+mods:MiscellaneousAttribute a owl:Class, gufo:SubKind ;
+    rdfs:subClassOf mods:ModsAttribute ;
+    rdfs:label "miscellaneous attribute"@en ;
+    rdfs:comment "Particular: intrinsic mode. Stereotype: SubKind. A display label, alternate format, usage, shareable flag, supplied flag, or type URI."@en .
+mods:SuppliedAttribute a owl:Class, gufo:SubKind ;
+    rdfs:subClassOf mods:MiscellaneousAttribute ;
+    rdfs:label "supplied attribute"@en ;
+    rdfs:comment "Particular: intrinsic mode. Stereotype: SubKind. The supplied attribute added in MODS 3.8. The only value is yes, so the mode is the flag."@en .
+mods:ShareableAttribute a owl:Class, gufo:SubKind ;
+    rdfs:subClassOf mods:MiscellaneousAttribute ;
+    rdfs:label "shareable attribute"@en ;
+    rdfs:comment "Particular: intrinsic mode. Stereotype: SubKind. The shareable attribute. It is present with the value no when content may not be shared, and omitted otherwise."@en .
+mods:UsageAttribute a owl:Class, gufo:SubKind ;
+    rdfs:subClassOf mods:MiscellaneousAttribute ;
+    rdfs:label "usage attribute"@en ;
+    rdfs:comment "Particular: intrinsic mode. Stereotype: SubKind. The usage attribute. Its value is a UsageValue. primaryDisplay remains legal and is deprecated."@en .
+mods:UsageValue a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "usage value"@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. The closed set of usage tokens. primary is the value to use. primaryDisplay remains legal for older records."@en ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:oneOf ( mods:usagePrimary mods:usagePrimaryDisplay )
+    ] .
+
+mods:usagePrimary a mods:UsageValue ;
+    rdfs:label "usagePrimary"@en .
+mods:usagePrimaryDisplay a mods:UsageValue ;
+    rdfs:label "usagePrimaryDisplay"@en .
+
+[ a owl:AllDifferent ; owl:members ( mods:usagePrimary mods:usagePrimaryDisplay ) ] .
+
+mods:Display a owl:Class, gufo:EventType ;
+    rdfs:subClassOf gufo:Event ;
+    rdfs:label "display"@en ;
+    rdfs:comment "An event in which a stylesheet arranges a MODS or MARCXML record for a reader. Schema order is not this event."@en .
+mods:MetadataConversion a owl:Class, gufo:EventType ;
+    rdfs:subClassOf gufo:Event ;
+    rdfs:label "metadata conversion"@en ;
+    rdfs:comment "An event in which a record is transformed between MARCXML and MODS, or between ISO 2709 and MARCXML. A transform into MODS can drop data the target language does not name."@en .
+mods:SchemaValidation a owl:Class, gufo:EventType ;
+    rdfs:subClassOf gufo:Event ;
+    rdfs:label "schema validation"@en ;
+    rdfs:comment "An event in which a MARCXML document is checked at a MarcValidationLevel. The checker is external to the schema and is not itself a class."@en .
+mods:hasModsElement a owl:ObjectProperty ;
+    rdfs:label "has MODS element"@en ;
+    rdfs:domain mods:ModsRecord ;
+    rdfs:range mods:ModsElement ;
+    rdfs:comment "A child element of a MODS record. Top-level elements other than recordInfo may repeat."@en .
+
+mods:hasRecordInfo a owl:ObjectProperty ;
+    rdfs:subPropertyOf mods:hasModsElement ;
+    rdfs:label "has record information"@en ;
+    rdfs:domain mods:ModsRecord ;
+    rdfs:range mods:recordInfo ;
+    rdfs:comment "The recordInfo child. At most one."@en .
+
+mods:hasMarcElement a owl:ObjectProperty ;
+    rdfs:label "has MARCXML element"@en ;
+    rdfs:domain mods:MarcXmlRecord ;
+    rdfs:range mods:MarcXmlElement ;
+    rdfs:comment "A child element of a MARCXML record."@en .
+
+mods:hasLeader a owl:ObjectProperty ;
+    rdfs:subPropertyOf mods:hasMarcElement ;
+    rdfs:label "has leader"@en ;
+    rdfs:domain mods:MarcXmlRecord ;
+    rdfs:range mods:MarcLeader ;
+    rdfs:comment "The leader child. The pinned schema does not make it a minimum cardinality."@en .
+
+mods:hasControlField a owl:ObjectProperty ;
+    rdfs:subPropertyOf mods:hasMarcElement ;
+    rdfs:label "has control field"@en ;
+    rdfs:domain mods:MarcXmlRecord ;
+    rdfs:range mods:MarcControlField .
+
+mods:hasDataField a owl:ObjectProperty ;
+    rdfs:subPropertyOf mods:hasMarcElement ;
+    rdfs:label "has data field"@en ;
+    rdfs:domain mods:MarcXmlRecord ;
+    rdfs:range mods:MarcDataField .
+
+mods:hasSubfield a owl:ObjectProperty ;
+    rdfs:label "has subfield"@en ;
+    rdfs:domain mods:MarcDataField ;
+    rdfs:range mods:MarcSubfield .
+
+mods:hasModsRecord a owl:ObjectProperty ;
+    rdfs:label "has MODS record"@en ;
+    rdfs:domain mods:ModsCollection ;
+    rdfs:range mods:ModsRecord .
+
+mods:hasMarcRecord a owl:ObjectProperty ;
+    rdfs:label "has MARCXML record"@en ;
+    rdfs:domain mods:MarcXmlCollection ;
+    rdfs:range mods:MarcXmlRecord .
+
+mods:hasRecordType a owl:ObjectProperty ;
+    rdfs:label "has record type"@en ;
+    rdfs:domain mods:MarcXmlRecord ;
+    rdfs:range mods:MarcRecordType ;
+    rdfs:comment "The optional type attribute."@en .
+
+mods:atLevel a owl:ObjectProperty ;
+    rdfs:label "at level"@en ;
+    rdfs:domain mods:SchemaValidation ;
+    rdfs:range mods:MarcValidationLevel .
+
+mods:fieldText a owl:DatatypeProperty ;
+    rdfs:subPropertyOf gufo:hasQualityValue ;
+    rdfs:label "field text"@en ;
+    rdfs:domain mods:FieldText ;
+    rdfs:range xsd:string ;
+    rdfs:comment "The literal of a field-text quality. It is not a property of the element."@en .

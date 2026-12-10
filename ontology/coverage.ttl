@@ -1,0 +1,311 @@
+@prefix mods: <https://hiltonroscoe.com/ns/gufo/mods#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+
+# One registry row per leaf. Encoded rows name a term in the mods namespace.
+# This file is bookkeeping. The reasoner does not load it.
+
+mods:Coverage-marc21slim-document a cov:ClauseCoverage ;
+    cov:clauseNumber "marc21slim/document" ;
+    cov:status "encoded" ;
+    cov:addressedBy mods:MarcXmlLanguage, mods:MarcLeader, mods:MarcControlField, mods:MarcDataField, mods:MarcSubfield, mods:MarcRecordType, mods:FieldText .
+
+mods:Coverage-marcxml-architecture-marc-xml-architecture a cov:ClauseCoverage ;
+    cov:clauseNumber "marcxml-architecture/marc-xml-architecture" ;
+    cov:status "encoded" ;
+    cov:addressedBy mods:MetadataConversion, mods:Display, mods:SchemaValidation, mods:MarcXmlLanguage .
+
+mods:Coverage-marcxml-design-marc-xml-design-considerations a cov:ClauseCoverage ;
+    cov:clauseNumber "marcxml-design/marc-xml-design-considerations" ;
+    cov:status "encoded" ;
+    cov:addressedBy mods:MarcXmlLanguage, mods:MarcLeader, mods:MarcControlField, mods:MarcDataField, mods:MarcSubfield, mods:FieldText, mods:SchemaValidation, mods:MarcValidationLevel, mods:MetadataConversion, mods:Display .
+
+mods:Coverage-marcxml-home-marcxml-architecture a cov:ClauseCoverage ;
+    cov:clauseNumber "marcxml-home/marcxml-architecture" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This homepage heading is a list of links to the design, architecture, and overview pages. Those pages carry MarcXmlLanguage, the field classes, and the conversion and validation events. A link list is not a second language." .
+
+mods:Coverage-marcxml-home-marcxml-schema-documentation a cov:ClauseCoverage ;
+    cov:clauseNumber "marcxml-home/marcxml-schema-documentation" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This heading points at schema documentation. The pinned schema is marc21slim.xml, encoded by MarcXmlLanguage, the field classes, FieldText, and MarcRecordType. A documentation index does not add a content model." .
+
+mods:Coverage-marcxml-home-marcxml-example-documents a cov:ClauseCoverage ;
+    cov:clauseNumber "marcxml-home/marcxml-example-documents" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This heading points at sample records. A sample is an illustration of MarcXmlRecord. The samples are not pinned here and are not a second record class." .
+
+mods:Coverage-marcxml-home-tools-utilities a cov:ClauseCoverage ;
+    cov:clauseNumber "marcxml-home/tools-utilities" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This heading lists software tools. A tool is not a class of records. Conversion and validation are the events MetadataConversion and SchemaValidation, encoded from the design page." .
+
+mods:Coverage-marcxml-home-marc-dtd-document-type-definition a cov:ClauseCoverage ;
+    cov:clauseNumber "marcxml-home/marc-dtd-document-type-definition" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This heading names the MARC DTD. The ontology follows the pinned XML Schema, not the DTD. The DTD is an alternate grammar and is not a second formal language beside MarcXmlLanguage." .
+
+mods:Coverage-marcxml-home-presentations a cov:ClauseCoverage ;
+    cov:clauseNumber "marcxml-home/presentations" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This heading lists talks. A talk is not a constraint on a record. The language those talks describe is MarcXmlLanguage, encoded from the design page and the schema." .
+
+mods:Coverage-marcxml-home-related-xml-formats a cov:ClauseCoverage ;
+    cov:clauseNumber "marcxml-home/related-xml-formats" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This heading names related XML formats, including MODS. MODS is ModsLanguage in this ontology. The other formats are not imported and are not subclasses of MarcXmlRecord." .
+
+mods:Coverage-marcxml-home-marcxml-web-services-alpha a cov:ClauseCoverage ;
+    cov:clauseNumber "marcxml-home/marcxml-web-services-alpha" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This heading names an alpha web service. A service endpoint is not a class of records. The records the service would carry are MarcXmlRecord." .
+
+mods:Coverage-marcxml-overview-marc-xml-uses-and-features a cov:ClauseCoverage ;
+    cov:clauseNumber "marcxml-overview/marc-xml-uses-and-features" ;
+    cov:status "encoded" ;
+    cov:addressedBy mods:MarcXmlLanguage .
+
+mods:Coverage-mods-3-8-announcement-skip a cov:ClauseCoverage ;
+    cov:clauseNumber "mods-3-8-announcement/skip" ;
+    cov:status "encoded" ;
+    cov:addressedBy mods:ModsLanguage .
+
+mods:Coverage-mods-3-8-document a cov:ClauseCoverage ;
+    cov:clauseNumber "mods-3-8/document" ;
+    cov:status "encoded" ;
+    cov:addressedBy mods:ModsLanguage, mods:TopLevelElementType .
+
+mods:Coverage-mods-attributes-search-button a cov:ClauseCoverage ;
+    cov:clauseNumber "mods-attributes/search_button" ;
+    cov:status "encoded" ;
+    cov:addressedBy mods:ModsAttribute .
+
+mods:Coverage-mods-attributes-lang-example a cov:ClauseCoverage ;
+    cov:clauseNumber "mods-attributes/lang/example" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The heading Example under lang is an illustration of the construct defined by lang. The illustration is not a second class. The character data in the illustration stays in the pinned page." .
+
+mods:Coverage-mods-attributes-xml-lang-example a cov:ClauseCoverage ;
+    cov:clauseNumber "mods-attributes/xml:lang/example" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The heading Example under xml:lang is an illustration of the construct defined by xml:lang. The illustration is not a second class. The character data in the illustration stays in the pinned page." .
+
+mods:Coverage-mods-attributes-script-example a cov:ClauseCoverage ;
+    cov:clauseNumber "mods-attributes/script/example" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The heading Example under script is an illustration of the construct defined by script. The illustration is not a second class. The character data in the illustration stays in the pinned page." .
+
+mods:Coverage-mods-attributes-transliteration-example a cov:ClauseCoverage ;
+    cov:clauseNumber "mods-attributes/transliteration/example" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The heading Example under transliteration is an illustration of the construct defined by transliteration. The illustration is not a second class. The character data in the illustration stays in the pinned page." .
+
+mods:Coverage-mods-attributes-examples a cov:ClauseCoverage ;
+    cov:clauseNumber "mods-attributes/examples" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The heading Examples under encoding is an illustration of the construct defined by encoding. The illustration is not a second class. The character data in the illustration stays in the pinned page." .
+
+mods:Coverage-mods-attributes-point-example a cov:ClauseCoverage ;
+    cov:clauseNumber "mods-attributes/point/example" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The heading Example under point is an illustration of the construct defined by point. The illustration is not a second class. The character data in the illustration stays in the pinned page." .
+
+mods:Coverage-mods-attributes-point-example-2 a cov:ClauseCoverage ;
+    cov:clauseNumber "mods-attributes/point/example#2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The heading Example under point is an illustration of the construct defined by point. The illustration is not a second class. The character data in the illustration stays in the pinned page." .
+
+mods:Coverage-mods-attributes-keyDate-example a cov:ClauseCoverage ;
+    cov:clauseNumber "mods-attributes/keyDate/example" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The heading Example under keyDate is an illustration of the construct defined by keyDate. The illustration is not a second class. The character data in the illustration stays in the pinned page." .
+
+mods:Coverage-mods-attributes-qualifier-example a cov:ClauseCoverage ;
+    cov:clauseNumber "mods-attributes/qualifier/example" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The heading Example under qualifier is an illustration of the construct defined by qualifier. The illustration is not a second class. The character data in the illustration stays in the pinned page." .
+
+mods:Coverage-mods-attributes-calendar-example a cov:ClauseCoverage ;
+    cov:clauseNumber "mods-attributes/calendar/example" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The heading Example under calendar is an illustration of the construct defined by calendar. The illustration is not a second class. The character data in the illustration stays in the pinned page." .
+
+mods:Coverage-mods-attributes-ID-example a cov:ClauseCoverage ;
+    cov:clauseNumber "mods-attributes/ID/example" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The heading Example under ID is an illustration of the construct defined by ID. The illustration is not a second class. The character data in the illustration stays in the pinned page." .
+
+mods:Coverage-mods-attributes-IDREF-example a cov:ClauseCoverage ;
+    cov:clauseNumber "mods-attributes/IDREF/example" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The heading Example under IDREF is an illustration of the construct defined by IDREF. The illustration is not a second class. The character data in the illustration stays in the pinned page." .
+
+mods:Coverage-mods-attributes-xlink-href-example a cov:ClauseCoverage ;
+    cov:clauseNumber "mods-attributes/xlink:href/example" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The heading Example under xlink:href is an illustration of the construct defined by xlink:href. The illustration is not a second class. The character data in the illustration stays in the pinned page." .
+
+mods:Coverage-mods-attributes-altRepGroup a cov:ClauseCoverage ;
+    cov:clauseNumber "mods-attributes/altRepGroup" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "altRepGroup is a token that ties alternate representations of one value. Equality of that token across elements is a cross-element key. OWL 2 DL does not state that key. The mode is LinkingAttribute." .
+
+mods:Coverage-mods-attributes-nameTitleGroup a cov:ClauseCoverage ;
+    cov:clauseNumber "mods-attributes/nameTitleGroup" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "nameTitleGroup is a token that ties a name to a title. Equality of that token across elements is a cross-element key. OWL 2 DL does not state that key. The mode is LinkingAttribute." .
+
+mods:Coverage-mods-attributes-authority-example a cov:ClauseCoverage ;
+    cov:clauseNumber "mods-attributes/authority/example" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The heading Example under authority is an illustration of the construct defined by authority. The illustration is not a second class. The character data in the illustration stays in the pinned page." .
+
+mods:Coverage-mods-attributes-authorityURI-example a cov:ClauseCoverage ;
+    cov:clauseNumber "mods-attributes/authorityURI/example" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The heading Example under authorityURI is an illustration of the construct defined by authorityURI. The illustration is not a second class. The character data in the illustration stays in the pinned page." .
+
+mods:Coverage-mods-attributes-valueURI-example a cov:ClauseCoverage ;
+    cov:clauseNumber "mods-attributes/valueURI/example" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The heading Example under valueURI is an illustration of the construct defined by valueURI. The illustration is not a second class. The character data in the illustration stays in the pinned page." .
+
+mods:Coverage-mods-attributes-displayLabel-example a cov:ClauseCoverage ;
+    cov:clauseNumber "mods-attributes/displayLabel/example" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The heading Example under displayLabel is an illustration of the construct defined by displayLabel. The illustration is not a second class. The character data in the illustration stays in the pinned page." .
+
+mods:Coverage-mods-attributes-altFormat-example a cov:ClauseCoverage ;
+    cov:clauseNumber "mods-attributes/altFormat/example" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The heading Example under altFormat and contentType is an illustration of the construct defined by altFormat and contentType. The illustration is not a second class. The character data in the illustration stays in the pinned page." .
+
+mods:Coverage-mods-attributes-usage-example a cov:ClauseCoverage ;
+    cov:clauseNumber "mods-attributes/usage/example" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The heading Example under usage is an illustration of the construct defined by usage. The illustration is not a second class. The character data in the illustration stays in the pinned page." .
+
+mods:Coverage-mods-attributes-shareable-example a cov:ClauseCoverage ;
+    cov:clauseNumber "mods-attributes/shareable/example" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The heading Example under shareable is an illustration of the construct defined by shareable. The illustration is not a second class. The character data in the illustration stays in the pinned page." .
+
+mods:Coverage-mods-attributes-supplied-example a cov:ClauseCoverage ;
+    cov:clauseNumber "mods-attributes/supplied/example" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The heading Example under supplied is an illustration of the construct defined by supplied. The illustration is not a second class. The character data in the illustration stays in the pinned page." .
+
+mods:Coverage-mods-attributes-typeURI-example a cov:ClauseCoverage ;
+    cov:clauseNumber "mods-attributes/typeURI/example" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The heading Example under typeURI is an illustration of the construct defined by typeURI. The illustration is not a second class. The character data in the illustration stays in the pinned page." .
+
+mods:Coverage-mods-changes-3-8-skip a cov:ClauseCoverage ;
+    cov:clauseNumber "mods-changes-3-8/skip" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This page is the MODS 3.8 change log. The supplied attribute is the class SuppliedAttribute, encoded from the attributes page. The change log opens authority lists that used to be closed, which is why authority values are not an OWL enumeration. The log is not a second schema beside ModsLanguage." .
+
+mods:Coverage-mods-elements-top-level2 a cov:ClauseCoverage ;
+    cov:clauseNumber "mods-elements/top_level2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This heading is the page title for the element list. The twenty top-level element types are encoded from the following section as TopLevelElementType. The title adds no element." .
+
+mods:Coverage-mods-elements-mods-guidelines-are-currently-being-updated-to-reflect-mods-3-8 a cov:ClauseCoverage ;
+    cov:clauseNumber "mods-elements/mods-guidelines-are-currently-being-updated-to-reflect-mods-3-8" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The opening says the list below follows schema order. Schema order is not display order. Display order is the event Display, encoded from the order-of-elements section. OWL 2 DL does not state a sequence of element names, so list order is not a subclass axiom." .
+
+mods:Coverage-mods-elements-top-level-elements-in-mods a cov:ClauseCoverage ;
+    cov:clauseNumber "mods-elements/top-level-elements-in-mods" ;
+    cov:status "encoded" ;
+    cov:addressedBy mods:TopLevelElementType .
+
+mods:Coverage-mods-elements-alphalist a cov:ClauseCoverage ;
+    cov:clauseNumber "mods-elements/alphalist" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This heading is an alphabetical index of element names, including names below the top level. The twenty top-level types are the class TopLevelElementType. Nested particles are sequence, choice, and occurrence constraints, which OWL 2 DL does not state, and the per-element guideline pages are not pinned." .
+
+mods:Coverage-mods-elements-list a cov:ClauseCoverage ;
+    cov:clauseNumber "mods-elements/list" ;
+    cov:status "encoded" ;
+    cov:addressedBy mods:ModsAttribute .
+
+mods:Coverage-mods-home-graphic a cov:ClauseCoverage ;
+    cov:clauseNumber "mods-home/graphic" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This heading is the MODS news list on the site homepage. The edition it announces is the publication mods38, which defines ModsLanguage. A news list is not a cardinality and not an element type." .
+
+mods:Coverage-mods-introduction-skip-menu a cov:ClauseCoverage ;
+    cov:clauseNumber "mods-introduction/skip_menu" ;
+    cov:status "encoded" ;
+    cov:addressedBy mods:ModsLanguage .
+
+mods:Coverage-mods-introduction-xml-structures a cov:ClauseCoverage ;
+    cov:clauseNumber "mods-introduction/xml_structures" ;
+    cov:status "encoded" ;
+    cov:addressedBy mods:ModsElement .
+
+mods:Coverage-mods-introduction-cataloging-rules a cov:ClauseCoverage ;
+    cov:clauseNumber "mods-introduction/cataloging-rules" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Any set of cataloging rules may be used. The page names no one cataloging code, so no cataloging-rule class is declared. The record those rules describe is ModsRecord." .
+
+mods:Coverage-mods-introduction-punctuation a cov:ClauseCoverage ;
+    cov:clauseNumber "mods-introduction/punctuation" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "ISBD punctuation inside a value is kept and punctuation between elements is dropped. The ISBD text is not pinned. Which characters to keep is a character-level convention, and OWL 2 DL does not state that convention. A stylesheet that builds an ISBD display is the event Display." .
+
+mods:Coverage-mods-introduction-examples a cov:ClauseCoverage ;
+    cov:clauseNumber "mods-introduction/examples" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The heading EXAMPLES under Punctuation is an illustration of the construct defined by Punctuation. The illustration is not a second class. The character data in the illustration stays in the pinned page." .
+
+mods:Coverage-mods-introduction-isbd-based-display-after-xslt-transformation a cov:ClauseCoverage ;
+    cov:clauseNumber "mods-introduction/isbd-based-display-after-xslt-transformation" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This heading shows one stylesheet result. The result is an illustration of the event Display. The illustration is not a second display class, and the character data is not copied into the ontology." .
+
+mods:Coverage-mods-introduction-relationship-between-mods-and-marc-21-elements a cov:ClauseCoverage ;
+    cov:clauseNumber "mods-introduction/relationship-between-mods-and-marc-21-elements" ;
+    cov:status "encoded" ;
+    cov:addressedBy mods:MarcXmlLanguage .
+
+mods:Coverage-mods-introduction-mapping-between-mods-and-marc a cov:ClauseCoverage ;
+    cov:clauseNumber "mods-introduction/mapping-between-mods-and-marc" ;
+    cov:status "encoded" ;
+    cov:addressedBy mods:MetadataConversion .
+
+mods:Coverage-mods-introduction-order-of-elements a cov:ClauseCoverage ;
+    cov:clauseNumber "mods-introduction/order-of-elements" ;
+    cov:status "encoded" ;
+    cov:addressedBy mods:Display .
+
+mods:Coverage-mods-introduction-element-repeatability a cov:ClauseCoverage ;
+    cov:clauseNumber "mods-introduction/element-repeatability" ;
+    cov:status "encoded" ;
+    cov:addressedBy mods:ModsRecord .
+
+mods:Coverage-mods-introduction-mods-record-identifier a cov:ClauseCoverage ;
+    cov:clauseNumber "mods-introduction/mods-record-identifier" ;
+    cov:status "encoded" ;
+    cov:addressedBy mods:recordInfo .
+
+mods:Coverage-mods-introduction-root-elements a cov:ClauseCoverage ;
+    cov:clauseNumber "mods-introduction/root-elements" ;
+    cov:status "encoded" ;
+    cov:addressedBy mods:TopLevelElementType .
+
+mods:Coverage-mods-introduction-mandatory-elements a cov:ClauseCoverage ;
+    cov:clauseNumber "mods-introduction/mandatory-elements" ;
+    cov:status "encoded" ;
+    cov:addressedBy mods:ModsRecord .
+
+mods:Coverage-mods-userguide-search-button a cov:ClauseCoverage ;
+    cov:clauseNumber "mods-userguide/search_button" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This opening says the guidelines help create MODS records and read records converted from MARC 21. The language of those records is ModsLanguage, encoded from the introduction and the schema. This page adds no element, attribute, or cardinality." .
+
+mods:Coverage-mods-userguide-contents a cov:ClauseCoverage ;
+    cov:clauseNumber "mods-userguide/contents" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This heading is a table of contents pointing at the introduction and the element list. Those pages encode ModsLanguage, TopLevelElementType, and ModsAttribute. A table of contents is not a content model." .
+

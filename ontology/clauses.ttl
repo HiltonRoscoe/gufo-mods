@@ -1,0 +1,690 @@
+@prefix mods: <https://hiltonroscoe.com/ns/gufo/mods#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+
+# Leaf manifest for the pinned MODS 3.8 and MARCXML pages.
+# Clause numbers are file stem, extractor id, and a parent or ordinal when the extractor id repeats.
+# This file is bookkeeping. The reasoner does not load it.
+
+mods:Clause-marc21slim-document a cov:Clause ;
+    cov:clauseNumber "marc21slim/document" ;
+    cov:clauseTitle "document" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mods:Clause-marcxml-architecture-marc-xml-architecture a cov:Clause ;
+    cov:clauseNumber "marcxml-architecture/marc-xml-architecture" ;
+    cov:clauseTitle "MARC XML Architecture" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mods:Clause-marcxml-design-marc-xml-design-considerations a cov:Clause ;
+    cov:clauseNumber "marcxml-design/marc-xml-design-considerations" ;
+    cov:clauseTitle "MARC XML Design Considerations" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mods:Clause-marcxml-home-marcxml-architecture a cov:Clause ;
+    cov:clauseNumber "marcxml-home/marcxml-architecture" ;
+    cov:clauseTitle "MARCXML Architecture" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mods:Clause-marcxml-home-marcxml-schema-documentation a cov:Clause ;
+    cov:clauseNumber "marcxml-home/marcxml-schema-documentation" ;
+    cov:clauseTitle "MARCXML Schema & Documentation" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mods:Clause-marcxml-home-marcxml-example-documents a cov:Clause ;
+    cov:clauseNumber "marcxml-home/marcxml-example-documents" ;
+    cov:clauseTitle "MARCXML Example Documents" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mods:Clause-marcxml-home-tools-utilities a cov:Clause ;
+    cov:clauseNumber "marcxml-home/tools-utilities" ;
+    cov:clauseTitle "Tools & Utilities" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mods:Clause-marcxml-home-marc-dtd-document-type-definition a cov:Clause ;
+    cov:clauseNumber "marcxml-home/marc-dtd-document-type-definition" ;
+    cov:clauseTitle "MARC DTD (Document Type Definition)" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mods:Clause-marcxml-home-presentations a cov:Clause ;
+    cov:clauseNumber "marcxml-home/presentations" ;
+    cov:clauseTitle "Presentations" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mods:Clause-marcxml-home-related-xml-formats a cov:Clause ;
+    cov:clauseNumber "marcxml-home/related-xml-formats" ;
+    cov:clauseTitle "Related XML Formats" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mods:Clause-marcxml-home-marcxml-web-services-alpha a cov:Clause ;
+    cov:clauseNumber "marcxml-home/marcxml-web-services-alpha" ;
+    cov:clauseTitle "MARCXML Web Services (Alpha)" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mods:Clause-marcxml-overview-marc-xml-uses-and-features a cov:Clause ;
+    cov:clauseNumber "marcxml-overview/marc-xml-uses-and-features" ;
+    cov:clauseTitle "MARC XML: Uses and Features" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mods:Clause-mods-3-8-announcement-skip a cov:Clause ;
+    cov:clauseNumber "mods-3-8-announcement/skip" ;
+    cov:clauseTitle "MODS 3.8 Schema Released" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mods:Clause-mods-3-8-document a cov:Clause ;
+    cov:clauseNumber "mods-3-8/document" ;
+    cov:clauseTitle "document" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mods:Clause-mods-attributes-search-button a cov:Clause ;
+    cov:clauseNumber "mods-attributes/search_button" ;
+    cov:clauseTitle "MODS Schema - Common Attributes" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mods:Clause-mods-attributes-language-related-attributes a cov:Clause ;
+    cov:clauseNumber "mods-attributes/language-related-attributes" ;
+    cov:clauseTitle "Language-Related Attributes" ;
+    cov:isLeaf false ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause mods:Clause-mods-attributes-search-button .
+
+mods:Clause-mods-attributes-lang a cov:Clause ;
+    cov:clauseNumber "mods-attributes/lang" ;
+    cov:clauseTitle "lang" ;
+    cov:isLeaf false ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause mods:Clause-mods-attributes-language-related-attributes .
+
+mods:Clause-mods-attributes-lang-example a cov:Clause ;
+    cov:clauseNumber "mods-attributes/lang/example" ;
+    cov:clauseTitle "Example" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause mods:Clause-mods-attributes-lang .
+
+mods:Clause-mods-attributes-xml-lang a cov:Clause ;
+    cov:clauseNumber "mods-attributes/xml:lang" ;
+    cov:clauseTitle "xml:lang" ;
+    cov:isLeaf false ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause mods:Clause-mods-attributes-language-related-attributes .
+
+mods:Clause-mods-attributes-xml-lang-example a cov:Clause ;
+    cov:clauseNumber "mods-attributes/xml:lang/example" ;
+    cov:clauseTitle "Example" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause mods:Clause-mods-attributes-xml-lang .
+
+mods:Clause-mods-attributes-script a cov:Clause ;
+    cov:clauseNumber "mods-attributes/script" ;
+    cov:clauseTitle "script" ;
+    cov:isLeaf false ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause mods:Clause-mods-attributes-language-related-attributes .
+
+mods:Clause-mods-attributes-script-example a cov:Clause ;
+    cov:clauseNumber "mods-attributes/script/example" ;
+    cov:clauseTitle "Example" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause mods:Clause-mods-attributes-script .
+
+mods:Clause-mods-attributes-transliteration a cov:Clause ;
+    cov:clauseNumber "mods-attributes/transliteration" ;
+    cov:clauseTitle "transliteration" ;
+    cov:isLeaf false ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause mods:Clause-mods-attributes-language-related-attributes .
+
+mods:Clause-mods-attributes-transliteration-example a cov:Clause ;
+    cov:clauseNumber "mods-attributes/transliteration/example" ;
+    cov:clauseTitle "Example" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause mods:Clause-mods-attributes-transliteration .
+
+mods:Clause-mods-attributes-date a cov:Clause ;
+    cov:clauseNumber "mods-attributes/date" ;
+    cov:clauseTitle "Date Attributes" ;
+    cov:isLeaf false ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause mods:Clause-mods-attributes-search-button .
+
+mods:Clause-mods-attributes-encoding a cov:Clause ;
+    cov:clauseNumber "mods-attributes/encoding" ;
+    cov:clauseTitle "encoding" ;
+    cov:isLeaf false ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause mods:Clause-mods-attributes-date .
+
+mods:Clause-mods-attributes-examples a cov:Clause ;
+    cov:clauseNumber "mods-attributes/examples" ;
+    cov:clauseTitle "Examples" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause mods:Clause-mods-attributes-encoding .
+
+mods:Clause-mods-attributes-point a cov:Clause ;
+    cov:clauseNumber "mods-attributes/point" ;
+    cov:clauseTitle "point" ;
+    cov:isLeaf false ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause mods:Clause-mods-attributes-date .
+
+mods:Clause-mods-attributes-point-example a cov:Clause ;
+    cov:clauseNumber "mods-attributes/point/example" ;
+    cov:clauseTitle "Example" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause mods:Clause-mods-attributes-point .
+
+mods:Clause-mods-attributes-point-example-2 a cov:Clause ;
+    cov:clauseNumber "mods-attributes/point/example#2" ;
+    cov:clauseTitle "Example" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause mods:Clause-mods-attributes-point .
+
+mods:Clause-mods-attributes-keyDate a cov:Clause ;
+    cov:clauseNumber "mods-attributes/keyDate" ;
+    cov:clauseTitle "keyDate" ;
+    cov:isLeaf false ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause mods:Clause-mods-attributes-date .
+
+mods:Clause-mods-attributes-keyDate-example a cov:Clause ;
+    cov:clauseNumber "mods-attributes/keyDate/example" ;
+    cov:clauseTitle "Example" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause mods:Clause-mods-attributes-keyDate .
+
+mods:Clause-mods-attributes-qualifier a cov:Clause ;
+    cov:clauseNumber "mods-attributes/qualifier" ;
+    cov:clauseTitle "qualifier" ;
+    cov:isLeaf false ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause mods:Clause-mods-attributes-date .
+
+mods:Clause-mods-attributes-qualifier-example a cov:Clause ;
+    cov:clauseNumber "mods-attributes/qualifier/example" ;
+    cov:clauseTitle "Example" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause mods:Clause-mods-attributes-qualifier .
+
+mods:Clause-mods-attributes-calendar a cov:Clause ;
+    cov:clauseNumber "mods-attributes/calendar" ;
+    cov:clauseTitle "calendar" ;
+    cov:isLeaf false ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause mods:Clause-mods-attributes-date .
+
+mods:Clause-mods-attributes-calendar-example a cov:Clause ;
+    cov:clauseNumber "mods-attributes/calendar/example" ;
+    cov:clauseTitle "Example" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause mods:Clause-mods-attributes-calendar .
+
+mods:Clause-mods-attributes-linking-attributes a cov:Clause ;
+    cov:clauseNumber "mods-attributes/linking-attributes" ;
+    cov:clauseTitle "Linking attributes" ;
+    cov:isLeaf false ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause mods:Clause-mods-attributes-search-button .
+
+mods:Clause-mods-attributes-ID a cov:Clause ;
+    cov:clauseNumber "mods-attributes/ID" ;
+    cov:clauseTitle "ID" ;
+    cov:isLeaf false ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause mods:Clause-mods-attributes-linking-attributes .
+
+mods:Clause-mods-attributes-ID-example a cov:Clause ;
+    cov:clauseNumber "mods-attributes/ID/example" ;
+    cov:clauseTitle "Example" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause mods:Clause-mods-attributes-ID .
+
+mods:Clause-mods-attributes-IDREF a cov:Clause ;
+    cov:clauseNumber "mods-attributes/IDREF" ;
+    cov:clauseTitle "IDREF" ;
+    cov:isLeaf false ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause mods:Clause-mods-attributes-linking-attributes .
+
+mods:Clause-mods-attributes-IDREF-example a cov:Clause ;
+    cov:clauseNumber "mods-attributes/IDREF/example" ;
+    cov:clauseTitle "Example" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause mods:Clause-mods-attributes-IDREF .
+
+mods:Clause-mods-attributes-xlink-href a cov:Clause ;
+    cov:clauseNumber "mods-attributes/xlink:href" ;
+    cov:clauseTitle "xlink:href" ;
+    cov:isLeaf false ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause mods:Clause-mods-attributes-linking-attributes .
+
+mods:Clause-mods-attributes-xlink-href-example a cov:Clause ;
+    cov:clauseNumber "mods-attributes/xlink:href/example" ;
+    cov:clauseTitle "Example" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause mods:Clause-mods-attributes-xlink-href .
+
+mods:Clause-mods-attributes-altRepGroup a cov:Clause ;
+    cov:clauseNumber "mods-attributes/altRepGroup" ;
+    cov:clauseTitle "altRepGroup" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause mods:Clause-mods-attributes-linking-attributes .
+
+mods:Clause-mods-attributes-nameTitleGroup a cov:Clause ;
+    cov:clauseNumber "mods-attributes/nameTitleGroup" ;
+    cov:clauseTitle "nameTitleGroup" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause mods:Clause-mods-attributes-linking-attributes .
+
+mods:Clause-mods-attributes-authority-attributes a cov:Clause ;
+    cov:clauseNumber "mods-attributes/authority-attributes" ;
+    cov:clauseTitle "Authority Attributes" ;
+    cov:isLeaf false ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause mods:Clause-mods-attributes-search-button .
+
+mods:Clause-mods-attributes-authority a cov:Clause ;
+    cov:clauseNumber "mods-attributes/authority" ;
+    cov:clauseTitle "authority" ;
+    cov:isLeaf false ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause mods:Clause-mods-attributes-authority-attributes .
+
+mods:Clause-mods-attributes-authority-example a cov:Clause ;
+    cov:clauseNumber "mods-attributes/authority/example" ;
+    cov:clauseTitle "Example" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause mods:Clause-mods-attributes-authority .
+
+mods:Clause-mods-attributes-authorityURI a cov:Clause ;
+    cov:clauseNumber "mods-attributes/authorityURI" ;
+    cov:clauseTitle "authorityURI" ;
+    cov:isLeaf false ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause mods:Clause-mods-attributes-authority-attributes .
+
+mods:Clause-mods-attributes-authorityURI-example a cov:Clause ;
+    cov:clauseNumber "mods-attributes/authorityURI/example" ;
+    cov:clauseTitle "Example" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause mods:Clause-mods-attributes-authorityURI .
+
+mods:Clause-mods-attributes-valueURI a cov:Clause ;
+    cov:clauseNumber "mods-attributes/valueURI" ;
+    cov:clauseTitle "valueURI" ;
+    cov:isLeaf false ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause mods:Clause-mods-attributes-authority-attributes .
+
+mods:Clause-mods-attributes-valueURI-example a cov:Clause ;
+    cov:clauseNumber "mods-attributes/valueURI/example" ;
+    cov:clauseTitle "Example" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause mods:Clause-mods-attributes-valueURI .
+
+mods:Clause-mods-attributes-miscellaneous-attributes a cov:Clause ;
+    cov:clauseNumber "mods-attributes/miscellaneous-attributes" ;
+    cov:clauseTitle "Miscellaneous Attributes" ;
+    cov:isLeaf false ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause mods:Clause-mods-attributes-search-button .
+
+mods:Clause-mods-attributes-displayLabel a cov:Clause ;
+    cov:clauseNumber "mods-attributes/displayLabel" ;
+    cov:clauseTitle "displayLabel" ;
+    cov:isLeaf false ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause mods:Clause-mods-attributes-miscellaneous-attributes .
+
+mods:Clause-mods-attributes-displayLabel-example a cov:Clause ;
+    cov:clauseNumber "mods-attributes/displayLabel/example" ;
+    cov:clauseTitle "Example" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause mods:Clause-mods-attributes-displayLabel .
+
+mods:Clause-mods-attributes-altFormat a cov:Clause ;
+    cov:clauseNumber "mods-attributes/altFormat" ;
+    cov:clauseTitle "altFormat and contentType" ;
+    cov:isLeaf false ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause mods:Clause-mods-attributes-miscellaneous-attributes .
+
+mods:Clause-mods-attributes-altFormat-example a cov:Clause ;
+    cov:clauseNumber "mods-attributes/altFormat/example" ;
+    cov:clauseTitle "Example" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause mods:Clause-mods-attributes-altFormat .
+
+mods:Clause-mods-attributes-usage a cov:Clause ;
+    cov:clauseNumber "mods-attributes/usage" ;
+    cov:clauseTitle "usage" ;
+    cov:isLeaf false ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause mods:Clause-mods-attributes-miscellaneous-attributes .
+
+mods:Clause-mods-attributes-usage-example a cov:Clause ;
+    cov:clauseNumber "mods-attributes/usage/example" ;
+    cov:clauseTitle "Example" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause mods:Clause-mods-attributes-usage .
+
+mods:Clause-mods-attributes-shareable a cov:Clause ;
+    cov:clauseNumber "mods-attributes/shareable" ;
+    cov:clauseTitle "shareable" ;
+    cov:isLeaf false ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause mods:Clause-mods-attributes-miscellaneous-attributes .
+
+mods:Clause-mods-attributes-shareable-example a cov:Clause ;
+    cov:clauseNumber "mods-attributes/shareable/example" ;
+    cov:clauseTitle "Example" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause mods:Clause-mods-attributes-shareable .
+
+mods:Clause-mods-attributes-supplied a cov:Clause ;
+    cov:clauseNumber "mods-attributes/supplied" ;
+    cov:clauseTitle "supplied" ;
+    cov:isLeaf false ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause mods:Clause-mods-attributes-miscellaneous-attributes .
+
+mods:Clause-mods-attributes-supplied-example a cov:Clause ;
+    cov:clauseNumber "mods-attributes/supplied/example" ;
+    cov:clauseTitle "Example" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause mods:Clause-mods-attributes-supplied .
+
+mods:Clause-mods-attributes-typeURI a cov:Clause ;
+    cov:clauseNumber "mods-attributes/typeURI" ;
+    cov:clauseTitle "typeURI" ;
+    cov:isLeaf false ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause mods:Clause-mods-attributes-miscellaneous-attributes .
+
+mods:Clause-mods-attributes-typeURI-example a cov:Clause ;
+    cov:clauseNumber "mods-attributes/typeURI/example" ;
+    cov:clauseTitle "Example" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause mods:Clause-mods-attributes-typeURI .
+
+mods:Clause-mods-changes-3-8-skip a cov:Clause ;
+    cov:clauseNumber "mods-changes-3-8/skip" ;
+    cov:clauseTitle "Approved Changes MODS 3.8 (May 5th, 2022)" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mods:Clause-mods-elements-top-level2 a cov:Clause ;
+    cov:clauseNumber "mods-elements/top_level2" ;
+    cov:clauseTitle "MODS Elements and Attributes" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mods:Clause-mods-elements-mods-guidelines-are-currently-being-updated-to-reflect-mods-3-8 a cov:Clause ;
+    cov:clauseNumber "mods-elements/mods-guidelines-are-currently-being-updated-to-reflect-mods-3-8" ;
+    cov:clauseTitle "(MODS Guidelines are currently being updated to reflect MODS 3.8)" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mods:Clause-mods-elements-top-level-elements-in-mods a cov:Clause ;
+    cov:clauseNumber "mods-elements/top-level-elements-in-mods" ;
+    cov:clauseTitle "Top-Level Elements in MODS" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause mods:Clause-mods-elements-mods-guidelines-are-currently-being-updated-to-reflect-mods-3-8 .
+
+mods:Clause-mods-elements-alphalist a cov:Clause ;
+    cov:clauseNumber "mods-elements/alphalist" ;
+    cov:clauseTitle "Alphabetical Index of MODS Elements and Subelements" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause mods:Clause-mods-elements-mods-guidelines-are-currently-being-updated-to-reflect-mods-3-8 .
+
+mods:Clause-mods-elements-list a cov:Clause ;
+    cov:clauseNumber "mods-elements/list" ;
+    cov:clauseTitle "Common Attributes Used Throughout the MODS Schema" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause mods:Clause-mods-elements-mods-guidelines-are-currently-being-updated-to-reflect-mods-3-8 .
+
+mods:Clause-mods-home-graphic a cov:Clause ;
+    cov:clauseNumber "mods-home/graphic" ;
+    cov:clauseTitle "MODS News & Announcements" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mods:Clause-mods-introduction-skip-menu a cov:Clause ;
+    cov:clauseNumber "mods-introduction/skip_menu" ;
+    cov:clauseTitle "Introduction and Implementation" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mods:Clause-mods-introduction-xml-structures a cov:Clause ;
+    cov:clauseNumber "mods-introduction/xml_structures" ;
+    cov:clauseTitle "XML Structures" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause mods:Clause-mods-introduction-skip-menu .
+
+mods:Clause-mods-introduction-implementation-notes a cov:Clause ;
+    cov:clauseNumber "mods-introduction/implementation_notes" ;
+    cov:clauseTitle "Implementation Notes" ;
+    cov:isLeaf false ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause mods:Clause-mods-introduction-skip-menu .
+
+mods:Clause-mods-introduction-cataloging-rules a cov:Clause ;
+    cov:clauseNumber "mods-introduction/cataloging-rules" ;
+    cov:clauseTitle "Cataloging Rules" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause mods:Clause-mods-introduction-implementation-notes .
+
+mods:Clause-mods-introduction-punctuation a cov:Clause ;
+    cov:clauseNumber "mods-introduction/punctuation" ;
+    cov:clauseTitle "Punctuation" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause mods:Clause-mods-introduction-implementation-notes .
+
+mods:Clause-mods-introduction-examples a cov:Clause ;
+    cov:clauseNumber "mods-introduction/examples" ;
+    cov:clauseTitle "EXAMPLES" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause mods:Clause-mods-introduction-punctuation .
+
+mods:Clause-mods-introduction-isbd-based-display-after-xslt-transformation a cov:Clause ;
+    cov:clauseNumber "mods-introduction/isbd-based-display-after-xslt-transformation" ;
+    cov:clauseTitle "ISBD-based Display after XSLT transformation" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause mods:Clause-mods-introduction-punctuation .
+
+mods:Clause-mods-introduction-relationship-between-mods-and-marc-21-elements a cov:Clause ;
+    cov:clauseNumber "mods-introduction/relationship-between-mods-and-marc-21-elements" ;
+    cov:clauseTitle "Relationship between MODS and MARC 21 Elements" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause mods:Clause-mods-introduction-implementation-notes .
+
+mods:Clause-mods-introduction-mapping-between-mods-and-marc a cov:Clause ;
+    cov:clauseNumber "mods-introduction/mapping-between-mods-and-marc" ;
+    cov:clauseTitle "Mapping between MODS and MARC" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause mods:Clause-mods-introduction-implementation-notes .
+
+mods:Clause-mods-introduction-order-of-elements a cov:Clause ;
+    cov:clauseNumber "mods-introduction/order-of-elements" ;
+    cov:clauseTitle "Order of Elements" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause mods:Clause-mods-introduction-implementation-notes .
+
+mods:Clause-mods-introduction-element-repeatability a cov:Clause ;
+    cov:clauseNumber "mods-introduction/element-repeatability" ;
+    cov:clauseTitle "Element Repeatability" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause mods:Clause-mods-introduction-implementation-notes .
+
+mods:Clause-mods-introduction-mods-record-identifier a cov:Clause ;
+    cov:clauseNumber "mods-introduction/mods-record-identifier" ;
+    cov:clauseTitle "MODS Record Identifier" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause mods:Clause-mods-introduction-implementation-notes .
+
+mods:Clause-mods-introduction-root-elements a cov:Clause ;
+    cov:clauseNumber "mods-introduction/root-elements" ;
+    cov:clauseTitle "Root Elements" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause mods:Clause-mods-introduction-implementation-notes .
+
+mods:Clause-mods-introduction-mandatory-elements a cov:Clause ;
+    cov:clauseNumber "mods-introduction/mandatory-elements" ;
+    cov:clauseTitle "Mandatory Elements" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause mods:Clause-mods-introduction-implementation-notes .
+
+mods:Clause-mods-userguide-search-button a cov:Clause ;
+    cov:clauseNumber "mods-userguide/search_button" ;
+    cov:clauseTitle "MODS 3.8 User Guidelines" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mods:Clause-mods-userguide-contents a cov:Clause ;
+    cov:clauseNumber "mods-userguide/contents" ;
+    cov:clauseTitle "Contents" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause mods:Clause-mods-userguide-search-button .
+

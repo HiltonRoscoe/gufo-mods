@@ -1,0 +1,140 @@
+FILE references/marc21slim.xml
+SECTIONS
+document		document
+PRODUCTIONS
+PROVISIONS
+FILE references/marcxml-architecture.html
+SECTIONS
+marc-xml-architecture		MARC XML Architecture
+PRODUCTIONS
+PROVISIONS
+FILE references/marcxml-design.html
+SECTIONS
+marc-xml-design-considerations		MARC XML Design Considerations
+PRODUCTIONS
+PROVISIONS
+FILE references/marcxml-home.html
+SECTIONS
+marcxml-architecture		MARCXML Architecture
+marcxml-schema-documentation		MARCXML Schema & Documentation
+marcxml-example-documents		MARCXML Example Documents
+tools-utilities		Tools & Utilities
+marc-dtd-document-type-definition		MARC DTD (Document Type Definition)
+presentations		Presentations
+related-xml-formats		Related XML Formats
+marcxml-web-services-alpha		MARCXML Web Services (Alpha)
+PRODUCTIONS
+PROVISIONS
+FILE references/marcxml-overview.html
+SECTIONS
+marc-xml-uses-and-features		MARC XML: Uses and Features
+PRODUCTIONS
+PROVISIONS
+FILE references/mods-3-8-announcement.html
+SECTIONS
+skip		MODS 3.8 Schema Released
+PRODUCTIONS
+PROVISIONS
+FILE references/mods-3-8.xml
+SECTIONS
+document		document
+PRODUCTIONS
+PROVISIONS
+FILE references/mods-attributes.html
+SECTIONS
+search_button		 MODS Schema - Common Attributes 
+language-related-attributes	search_button	Language-Related Attributes
+lang	language-related-attributes	lang
+example	lang	Example
+xml:lang	language-related-attributes	xml:lang
+example	xml:lang	Example
+script	language-related-attributes	script
+example	script	Example
+transliteration	language-related-attributes	transliteration
+example	transliteration	Example
+date	search_button	Date Attributes
+encoding	date	encoding
+examples	encoding	Examples
+point	date	point
+example	point	Example
+example	point	Example
+keyDate	date	keyDate
+example	keyDate	Example
+qualifier	date	qualifier
+example	qualifier	Example
+calendar	date	calendar
+example	calendar	Example
+linking-attributes	search_button	Linking attributes
+ID	linking-attributes	ID
+example	ID	Example
+IDREF	linking-attributes	IDREF
+example	IDREF	Example
+xlink:href	linking-attributes	xlink:href
+example	xlink:href	Example
+altRepGroup	linking-attributes	altRepGroup
+nameTitleGroup	linking-attributes	nameTitleGroup
+authority-attributes	search_button	Authority Attributes
+authority	authority-attributes	authority
+example	authority	Example
+authorityURI	authority-attributes	authorityURI
+example	authorityURI	Example
+valueURI	authority-attributes	valueURI
+example	valueURI	Example
+miscellaneous-attributes	search_button	 Miscellaneous Attributes 
+displayLabel	miscellaneous-attributes	displayLabel
+example	displayLabel	Example
+altFormat	miscellaneous-attributes	altFormat and contentType
+example	altFormat	Example
+usage	miscellaneous-attributes	usage
+example	usage	Example
+shareable	miscellaneous-attributes	shareable
+example	shareable	Example
+supplied	miscellaneous-attributes	supplied
+example	supplied	Example
+typeURI	miscellaneous-attributes	typeURI
+example	typeURI	Example
+PRODUCTIONS
+PROVISIONS
+FILE references/mods-changes-3-8.html
+SECTIONS
+skip		Approved Changes MODS 3.8 (May 5th, 2022)
+PRODUCTIONS
+PROVISIONS
+FILE references/mods-elements.html
+SECTIONS
+top_level2		MODS Elements and Attributes 
+mods-guidelines-are-currently-being-updated-to-reflect-mods-3-8		(MODS Guidelines are currently being updated to reflect MODS 3.8)
+top-level-elements-in-mods	mods-guidelines-are-currently-being-updated-to-reflect-mods-3-8	Top-Level Elements in MODS 
+alphalist	mods-guidelines-are-currently-being-updated-to-reflect-mods-3-8	 Alphabetical Index of MODS Elements and Subelements 
+list	mods-guidelines-are-currently-being-updated-to-reflect-mods-3-8	 Common Attributes Used Throughout the MODS Schema 
+PRODUCTIONS
+PROVISIONS
+FILE references/mods-home.html
+SECTIONS
+graphic		MODS News & Announcements 
+PRODUCTIONS
+PROVISIONS
+FILE references/mods-introduction.html
+SECTIONS
+skip_menu		Introduction and Implementation
+xml_structures	skip_menu	XML Structures
+implementation_notes	skip_menu	Implementation Notes
+cataloging-rules	implementation_notes	Cataloging Rules
+punctuation	implementation_notes	Punctuation
+examples	punctuation	EXAMPLES
+isbd-based-display-after-xslt-transformation	punctuation	ISBD-based Display after XSLT transformation
+relationship-between-mods-and-marc-21-elements	implementation_notes	Relationship between MODS and MARC 21 Elements
+mapping-between-mods-and-marc	implementation_notes	Mapping between MODS and MARC 
+order-of-elements	implementation_notes	Order of Elements
+element-repeatability	implementation_notes	Element Repeatability
+mods-record-identifier	implementation_notes	MODS Record Identifier
+root-elements	implementation_notes	Root Elements
+mandatory-elements	implementation_notes	Mandatory Elements
+PRODUCTIONS
+PROVISIONS
+FILE references/mods-userguide.html
+SECTIONS
+search_button		MODS 3.8 User Guidelines
+contents	search_button	Contents
+PRODUCTIONS
+PROVISIONS
