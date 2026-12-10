@@ -1,0 +1,250 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix mods: <https://hiltonroscoe.com/ns/gufo/mods#> .
+
+# Sentences of MODS 3.8 and MARCXML considered for Rodin.
+# Not part of the reasoned ontology. language.ttl does not import this
+# document or the vocabulary. Rows name OWL IRIs. They do not owl:imports
+# the language module.
+# The vocabulary is https://hiltonroscoe.com/ns/gufo/eventb-coverage# in HiltonRoscoe/gufo-eventb-coverage.
+# Ontology text is CC BY 4.0.
+
+<https://hiltonroscoe.com/ns/gufo/mods#eventb-coverage> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "MODS and MARCXML Event-B coverage"@en ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/legalcode> ;
+    rdfs:comment "Sentences of MODS 3.8 and MARCXML considered for Rodin. Developments are the directories under eventb/. The closure document is https://hiltonroscoe.com/ns/gufo/mods#language."@en .
+
+# --- MARC 2709 to MARCXML ----------------------------------------------------
+
+mods:EventB-marc-to-xml-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "marcxml-design/marc-xml-design-considerations" ;
+    ebcov:clauseNumber "marcxml-architecture/marc-xml-architecture" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "MarcToXml.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase partition iso2709 marcxml. Axiom phases partitions Phase into iso2709 and marcxml. The constants are machine state, not a gUFO class, and not the MARC record-type enumeration."@en ;
+    rdfs:label "MARC-to-XML phase"@en .
+
+mods:EventB-marc-to-xml-convert a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "marcxml-design/marc-xml-design-considerations" ;
+    ebcov:clauseNumber "marcxml-architecture/marc-xml-architecture" ;
+    ebcov:status "machine" ;
+    ebcov:subject mods:MarcXmlRecord ;
+    ebcov:rodinComponent "MarcToXmlConvert.bum" ;
+    ebcov:rodinElement "convert" ;
+    ebcov:guard "phase=iso2709" ;
+    ebcov:action "phase ≔ marcxml" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/mods#MetadataConversion; carrier: https://hiltonroscoe.com/ns/gufo/mods#MarcXmlRecord; class: Transition; claim: iso2709, after marcxml. The design considerations say the essential data of a MARC record is expressed in XML, and the architecture says that direction of the exchange loses no essential data. The MARC 2709 record and the MARCXML record stay distinct."@en ;
+    rdfs:label "MARC-to-XML event"@en .
+
+mods:EventB-marc-to-xml-flag-event a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "marcxml-design/marc-xml-design-considerations" ;
+    ebcov:status "refinement" ;
+    ebcov:subject mods:MarcXmlRecord ;
+    ebcov:rodinComponent "MarcToXmlConvert_flag.bum" ;
+    ebcov:rodinElement "convert" ;
+    ebcov:refines "convert" ;
+    ebcov:guard "phase=iso2709" ;
+    ebcov:action "phase ≔ marcxml" ;
+    ebcov:action "directoryOmitted ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/mods#MetadataConversion; carrier: https://hiltonroscoe.com/ns/gufo/mods#MarcXmlRecord; class: Transition; claim: iso2709, after marcxml. The concrete event sets the flag as field lengths and directory starting positions drop out of the XML record."@en ;
+    rdfs:label "MARC-to-XML refinement"@en .
+
+mods:EventB-marc-to-xml-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "marcxml-design/marc-xml-design-considerations" ;
+    ebcov:status "refinement" ;
+    ebcov:subject mods:MarcXmlRecord ;
+    ebcov:rodinComponent "MarcToXmlConvert_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase equals marcxml exactly when directory lengths are omitted. The flag is machine state, not a second record class."@en ;
+    rdfs:label "MARC-to-XML gluing invariant"@en .
+
+mods:EventB-marc-to-xml-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "marcxml-design/marc-xml-design-considerations" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "MarcToXmlConvert_flag.bum" ;
+    ebcov:rodinElement "directoryOmitted" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: flag that directory lengths are absent from the XML record. The variable is not a gUFO class."@en ;
+    rdfs:label "MARC-to-XML directory flag"@en .
+
+# --- MARCXML back to MARC 2709 ----------------------------------------------
+
+mods:EventB-xml-to-iso-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "marcxml-design/marc-xml-design-considerations" ;
+    ebcov:clauseNumber "marcxml-architecture/marc-xml-architecture" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "XmlToIso.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase partition marcxml iso2709. Axiom phases partitions Phase into marcxml and iso2709. ISO 2709 is not a class in the closure, so the phase has no subject."@en ;
+    rdfs:label "XML-to-2709 phase"@en .
+
+mods:EventB-xml-to-iso-convert a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "marcxml-design/marc-xml-design-considerations" ;
+    ebcov:clauseNumber "marcxml-architecture/marc-xml-architecture" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "XmlToIsoConvert.bum" ;
+    ebcov:rodinElement "convert" ;
+    ebcov:guard "phase=marcxml" ;
+    ebcov:action "phase ≔ iso2709" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/mods#MetadataConversion; carrier: none; class: Transition; claim: marcxml, after iso2709. The design considerations say a MARCXML record enables recreation of a MARC 2709 record, and the architecture says that direction loses no data. The recreated record is not a class in this closure, and it is not the MARCXML record."@en ;
+    rdfs:label "XML-to-2709 event"@en .
+
+mods:EventB-xml-to-iso-flag-event a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "marcxml-design/marc-xml-design-considerations" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "XmlToIsoConvert_flag.bum" ;
+    ebcov:rodinElement "convert" ;
+    ebcov:refines "convert" ;
+    ebcov:guard "phase=marcxml" ;
+    ebcov:action "phase ≔ iso2709" ;
+    ebcov:action "restored ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/mods#MetadataConversion; carrier: none; class: Transition; claim: marcxml, after iso2709. The concrete event sets the flag as the recreation completes without loss of data."@en ;
+    rdfs:label "XML-to-2709 refinement"@en .
+
+mods:EventB-xml-to-iso-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "marcxml-design/marc-xml-design-considerations" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "XmlToIsoConvert_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase equals iso2709 exactly when the recreation kept the data. The flag is machine state, not an ISO 2709 class."@en ;
+    rdfs:label "XML-to-2709 gluing invariant"@en .
+
+mods:EventB-xml-to-iso-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "marcxml-design/marc-xml-design-considerations" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "XmlToIsoConvert_flag.bum" ;
+    ebcov:rodinElement "restored" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: flag of a lossless recreation. The variable is not a gUFO class."@en ;
+    rdfs:label "XML-to-2709 restored flag"@en .
+
+# --- MARCXML to MODS --------------------------------------------------------
+
+mods:EventB-marcxml-to-mods-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "mods-introduction/mapping-between-mods-and-marc" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "MarcxmlToMods.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase partition marcxml modsForm. Axiom phases partitions Phase into marcxml and modsForm. The constants are machine state, not ModsRecord, not MarcXmlRecord, and not the top-level element enumeration."@en ;
+    rdfs:label "MARCXML-to-MODS phase"@en .
+
+mods:EventB-marcxml-to-mods-convert a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "mods-introduction/mapping-between-mods-and-marc" ;
+    ebcov:status "machine" ;
+    ebcov:subject mods:ModsRecord ;
+    ebcov:rodinComponent "MarcxmlToModsConvert.bum" ;
+    ebcov:rodinElement "convert" ;
+    ebcov:guard "phase=marcxml" ;
+    ebcov:action "phase ≔ modsForm" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/mods#MetadataConversion; carrier: https://hiltonroscoe.com/ns/gufo/mods#ModsRecord; class: Transition; claim: marcxml, after modsForm. The mapping section says a MARCXML-to-MODS stylesheet produces a MODS record. The source record and the result stay distinct."@en ;
+    rdfs:label "MARCXML-to-MODS event"@en .
+
+mods:EventB-marcxml-to-mods-flag-event a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "mods-introduction/mapping-between-mods-and-marc" ;
+    ebcov:status "refinement" ;
+    ebcov:subject mods:ModsRecord ;
+    ebcov:rodinComponent "MarcxmlToModsConvert_flag.bum" ;
+    ebcov:rodinElement "convert" ;
+    ebcov:refines "convert" ;
+    ebcov:guard "phase=marcxml" ;
+    ebcov:action "phase ≔ modsForm" ;
+    ebcov:action "reduced ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/mods#MetadataConversion; carrier: https://hiltonroscoe.com/ns/gufo/mods#ModsRecord; class: Transition; claim: marcxml, after modsForm. The concrete event sets the flag as unmapped elements are dropped and some elements are generalized."@en ;
+    rdfs:label "MARCXML-to-MODS refinement"@en .
+
+mods:EventB-marcxml-to-mods-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "mods-introduction/mapping-between-mods-and-marc" ;
+    ebcov:status "refinement" ;
+    ebcov:subject mods:ModsRecord ;
+    ebcov:rodinComponent "MarcxmlToModsConvert_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase equals modsForm exactly when the result is reduced. The flag is machine state, not a second MODS class."@en ;
+    rdfs:label "MARCXML-to-MODS gluing invariant"@en .
+
+mods:EventB-marcxml-to-mods-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "mods-introduction/mapping-between-mods-and-marc" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "MarcxmlToModsConvert_flag.bum" ;
+    ebcov:rodinElement "reduced" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: flag that the MODS result dropped unmapped elements and generalized others. The variable is not a gUFO class."@en ;
+    rdfs:label "MARCXML-to-MODS reduced flag"@en .
+
+# --- Refused passages -------------------------------------------------------
+
+mods:EventB-display-order-shape a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "mods-introduction/order-of-elements" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject mods:ModsElement ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/mods#ModsElement; class: Shape; claim: order https://hiltonroscoe.com/ns/gufo/mods#ModsElement. The order-of-elements section says schema order is not display order. The elements are present together before and after. The shape is not a phase."@en ;
+    rdfs:label "schema order is not a phase"@en .
+
+mods:EventB-display-order-unresolved a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "mods-introduction/order-of-elements" ;
+    ebcov:status "recorded" ;
+    ebcov:subject mods:Display ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/mods#Display; carrier: none; class: Undetermined; claim: unresolved. The same section says a stylesheet controls display order and does not name one order."@en ;
+    rdfs:label "display order is unresolved"@en .
+
+mods:EventB-readable-form a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "marcxml-architecture/marc-xml-architecture" ;
+    ebcov:clauseNumber "marcxml-design/marc-xml-design-considerations" ;
+    ebcov:status "recorded" ;
+    ebcov:subject mods:Display ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/mods#Display; carrier: none; class: Undetermined; claim: unresolved. Presentation is a readable form, and the design page says a stylesheet selects elements and applies markup. Neither page names one form."@en ;
+    rdfs:label "readable form is unresolved"@en .
+
+mods:EventB-leader-placeholders a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "marcxml-design/marc-xml-design-considerations" ;
+    ebcov:status "recorded" ;
+    ebcov:subject mods:MarcLeader ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/mods#MetadataConversion; carrier: https://hiltonroscoe.com/ns/gufo/mods#MarcLeader; class: Undetermined; claim: unresolved. Unused leader positions are retained as placeholders or carried as blanks. The design page does not choose one of those two."@en ;
+    rdfs:label "leader placeholders are unresolved"@en .
+
+mods:EventB-mods-round-trip a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "mods-introduction/mapping-between-mods-and-marc" ;
+    ebcov:status "recorded" ;
+    ebcov:subject mods:MarcXmlRecord ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/mods#MetadataConversion; carrier: https://hiltonroscoe.com/ns/gufo/mods#MarcXmlRecord; class: Undetermined; claim: unresolved. A later conversion from that MODS record back to MARC loses some data or some specificity of tagging. The mapping section does not choose one of those two."@en ;
+    rdfs:label "MODS round trip is unresolved"@en .
+
+mods:EventB-other-formats a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "marcxml-architecture/marc-xml-architecture" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/mods#MetadataConversion; carrier: none; class: Undetermined; claim: unresolved. Transformation is conversion between MARCXML and other metadata formats. The architecture page does not name one format."@en ;
+    rdfs:label "other metadata formats are unresolved"@en .
+
+mods:EventB-field-edit a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "marcxml-design/marc-xml-design-considerations" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. The design page says some updates can add, update, or delete a field. It does not choose one of those three, and it names no event class."@en ;
+    rdfs:label "field edits are unresolved"@en .
+
+mods:EventB-complex-conversion a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "marcxml-design/marc-xml-design-considerations" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/mods#MetadataConversion; carrier: none; class: Undetermined; claim: unresolved. The design page says most conversions can be stylesheets and more complex ones can be tools. It names no single result."@en ;
+    rdfs:label "complex conversion is unresolved"@en .
+
+mods:EventB-field-structure a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "marcxml-design/marc-xml-design-considerations" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject mods:MarcXmlElement ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/mods#MarcXmlElement; class: Classification; claim: subclass https://hiltonroscoe.com/ns/gufo/mods#MarcXmlElement. Control fields, including the leader, are data strings, and data fields carry tag and indicator attributes with subfield children. That structure has no before and no after."@en ;
+    rdfs:label "MARCXML field structure stays in OWL"@en .
+
+mods:EventB-validation-levels a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "marcxml-design/marc-xml-design-considerations" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject mods:MarcValidationLevel ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/mods#MarcValidationLevel; class: Classification; claim: enumeration https://hiltonroscoe.com/ns/gufo/mods#MarcValidationLevel. The external tool's three levels are the closed set already in the language module. The enumeration is not a phase."@en ;
+    rdfs:label "validation levels stay in OWL"@en .
+
+mods:EventB-validation-at-level a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "marcxml-design/marc-xml-design-considerations" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject mods:SchemaValidation ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/mods#SchemaValidation; carrier: https://hiltonroscoe.com/ns/gufo/mods#SchemaValidation; class: Classification; claim: functional https://hiltonroscoe.com/ns/gufo/mods#atLevel. A check is at one of those levels. The level is part of the validation individual. The page does not say the record changes."@en ;
+    rdfs:label "validation level stays a functional link"@en .

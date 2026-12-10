@@ -1,0 +1,32 @@
+machine MarcxmlToModsConvert_flag /* Superposition. phase is retained. reduced is the machine view of unmapped elements being dropped and some elements being generalized. The gluing invariant is phase = modsForm exactly when reduced is TRUE. */
+
+refines MarcxmlToModsConvert
+
+sees MarcxmlToMods
+
+variables
+  phase /* Retained from MarcxmlToModsConvert. */
+  reduced /* Unmapped elements are absent and some elements are more general. Not a new OWL class. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_flag reduced∈BOOL
+  @glue phase=modsForm⇔reduced=TRUE /* Gluing invariant. MODS form is exactly that reduction. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ marcxml
+  @init_flag reduced ≔ FALSE
+  end
+
+  event convert /* Same guard as the abstract event. Sets the flag as the phase becomes modsForm. */
+  refines convert
+  where
+  @grd_phase phase=marcxml
+  then
+  @act_phase phase ≔ modsForm
+  @act_flag reduced ≔ TRUE
+  end
+
+end

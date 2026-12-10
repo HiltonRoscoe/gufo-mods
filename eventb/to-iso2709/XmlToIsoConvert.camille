@@ -1,0 +1,24 @@
+machine XmlToIsoConvert /* Abstract machine. mods:MetadataConversion recreates a MARC 2709 record from a MARCXML record. The XML record and the recreated record stay distinct. The recreated record is not a class in the closure. */
+
+sees XmlToIso
+
+variables
+  phase /* Current exchange phase. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ marcxml
+  end
+
+  event convert /* The record is again in MARC 2709 form. */
+  where
+  @grd_phase phase=marcxml
+  then
+  @act_phase phase ≔ iso2709
+  end
+
+end

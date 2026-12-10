@@ -16,6 +16,8 @@ The gate is the OWL 2 DL profile, HermiT consistency and coherence, gUFO SHACL, 
 
 Definitions in the Turtle are original wording. `mods:specQuote` is declared and unused.
 
+Event-B source is Camille text under `eventb/`. The closure document is `https://hiltonroscoe.com/ns/gufo/mods#language`. Three developments carry conversions the pinned pages state: MARC 2709 expressed as MARCXML, a MARCXML record recreated as MARC 2709, and MARCXML converted to MODS. Display order, a readable form, validation level, leader placeholders, field edits, and a round trip through MODS are rows in `eventb/behavior-coverage.ttl` and are not machines. The registry does not import the language module. Rodin saves are not committed.
+
 When the gate fails, use `skills/ontology-inconsistency-triage/`. Fix a modeling error. Stop when the specification text does not force the reading.
 
 ```
@@ -31,4 +33,8 @@ ontology/extracted-manifest.txt
 ontology/provisions.tsv        empty: the pinned pages use no RFC 2119 keywords
 cq/                            competency-question catalogs the gate executes
 docs/clause-map.md
+eventb/behavior-coverage.ttl   sentences considered for Event-B
+eventb/to-marcxml/             MARC 2709 expressed as MARCXML
+eventb/to-iso2709/             MARCXML recreated as MARC 2709
+eventb/marcxml-to-mods/        MARCXML converted to MODS
 ```

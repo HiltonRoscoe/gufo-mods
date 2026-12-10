@@ -1,0 +1,13 @@
+context MarcxmlToMods /* Clause mods-introduction/mapping-between-mods-and-marc. Phase is machine state for a MARCXML record and the MODS record a stylesheet produces from it. The constants are not ModsRecord, not MarcXmlRecord, and not the top-level element enumeration. */
+
+sets
+  Phase /* marcxml or modsForm. Not an OWL class. */
+
+constants
+  marcxml
+  modsForm
+
+axioms
+  @phases partition(Phase,{marcxml},{modsForm}) /* The two phases are distinct and exhaust Phase. */
+
+end

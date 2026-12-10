@@ -1,0 +1,24 @@
+machine MarcToXmlConvert /* Abstract machine. mods:MetadataConversion expresses the essential data of a MARC 2709 record as a MARCXML record. The two records stay distinct individuals. Directory lengths are not this abstract after-state. */
+
+sees MarcToXml
+
+variables
+  phase /* Current exchange phase. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ iso2709
+  end
+
+  event convert /* The essential data now belongs to a MARCXML record. */
+  where
+  @grd_phase phase=iso2709
+  then
+  @act_phase phase ≔ marcxml
+  end
+
+end
