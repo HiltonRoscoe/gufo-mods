@@ -1,0 +1,13 @@
+context MarcToXml /* Clause marcxml-design/marc-xml-design-considerations and clause marcxml-architecture/marc-xml-architecture. Phase is machine state for a MARC 2709 record and the MARCXML record that expresses its essential data. The constants are not a gUFO class and not the MARC record-type enumeration. */
+
+sets
+  Phase /* iso2709 or marcxml. Not an OWL class. */
+
+constants
+  iso2709
+  marcxml
+
+axioms
+  @phases partition(Phase,{iso2709},{marcxml}) /* The two phases are distinct and exhaust Phase. */
+
+end

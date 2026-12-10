@@ -1,0 +1,13 @@
+context XmlToIso /* Clause marcxml-design/marc-xml-design-considerations and clause marcxml-architecture/marc-xml-architecture. Phase is machine state for a MARCXML record and the MARC 2709 record recreated from it. ISO 2709 is not a class in the closure, so the phase has no subject. */
+
+sets
+  Phase /* marcxml or iso2709. Not an OWL class. */
+
+constants
+  marcxml
+  iso2709
+
+axioms
+  @phases partition(Phase,{marcxml},{iso2709}) /* The two phases are distinct and exhaust Phase. */
+
+end

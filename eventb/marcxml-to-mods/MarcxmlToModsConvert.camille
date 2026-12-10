@@ -1,0 +1,24 @@
+machine MarcxmlToModsConvert /* Abstract machine. mods:MetadataConversion turns a MARCXML record into a MODS record. The source record and the result stay distinct, and the event is neither record. */
+
+sees MarcxmlToMods
+
+variables
+  phase /* Current conversion phase. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ marcxml
+  end
+
+  event convert /* The result belongs to a MODS record. */
+  where
+  @grd_phase phase=marcxml
+  then
+  @act_phase phase ≔ modsForm
+  end
+
+end

@@ -1,0 +1,32 @@
+machine MarcToXmlConvert_flag /* Superposition. phase is retained. directoryOmitted is the machine view of field lengths and directory starting positions being absent from the XML record. The gluing invariant is phase = marcxml exactly when directoryOmitted is TRUE. */
+
+refines MarcToXmlConvert
+
+sees MarcToXml
+
+variables
+  phase /* Retained from MarcToXmlConvert. */
+  directoryOmitted /* Field lengths and directory starting positions are not in the XML record. Not a new OWL class. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_flag directoryOmitted∈BOOL
+  @glue phase=marcxml⇔directoryOmitted=TRUE /* Gluing invariant. MARCXML form is exactly the omission of those directory elements. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ iso2709
+  @init_flag directoryOmitted ≔ FALSE
+  end
+
+  event convert /* Same guard as the abstract event. Sets the flag as the phase becomes marcxml. */
+  refines convert
+  where
+  @grd_phase phase=iso2709
+  then
+  @act_phase phase ≔ marcxml
+  @act_flag directoryOmitted ≔ TRUE
+  end
+
+end

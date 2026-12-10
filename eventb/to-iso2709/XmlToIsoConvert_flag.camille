@@ -1,0 +1,32 @@
+machine XmlToIsoConvert_flag /* Superposition. phase is retained. restored is the machine view of that recreation losing no data. The gluing invariant is phase = iso2709 exactly when restored is TRUE. */
+
+refines XmlToIsoConvert
+
+sees XmlToIso
+
+variables
+  phase /* Retained from XmlToIsoConvert. */
+  restored /* The MARC 2709 record was recreated without loss of data. Not a new OWL class. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_flag restored∈BOOL
+  @glue phase=iso2709⇔restored=TRUE /* Gluing invariant. MARC 2709 form is exactly a lossless recreation. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ marcxml
+  @init_flag restored ≔ FALSE
+  end
+
+  event convert /* Same guard as the abstract event. Sets the flag as the phase becomes iso2709. */
+  refines convert
+  where
+  @grd_phase phase=marcxml
+  then
+  @act_phase phase ≔ iso2709
+  @act_flag restored ≔ TRUE
+  end
+
+end
