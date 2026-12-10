@@ -1,0 +1,27 @@
+@prefix mods: <https://hiltonroscoe.com/ns/gufo/mods#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix xml1: <https://hiltonroscoe.com/ns/gufo/xml#> .
+@prefix xlink: <https://hiltonroscoe.com/ns/gufo/xlink#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/mods#alignment> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/mods#> ;
+    dc:title "gUFO-MODS and MARCXML alignment"@en ;
+    rdfs:comment """
+        Alignment only. This module does not import XML, XSD, XLink, or XSLT.
+        markup:alignsWith has no domain and no range and is not redeclared.
+        Nothing here states that a MODS record is an XML document or that xlink:href is an XLink href attribute.
+        The cited editions and the modeled editions differ. See citations.ttl.
+    """@en .
+
+mods:ModsElement markup:alignsWith xml1:Element .
+mods:ModsRecord markup:alignsWith xml1:Document .
+mods:ModsCollection markup:alignsWith xml1:Element .
+mods:MarcXmlElement markup:alignsWith xml1:Element .
+mods:MarcXmlRecord markup:alignsWith xml1:Document .
+mods:MarcXmlCollection markup:alignsWith xml1:Element .
+mods:ModsAttribute markup:alignsWith xml1:Attribute .
+mods:XmlLangAttribute markup:alignsWith xml1:Attribute .
+mods:XlinkHref markup:alignsWith xlink:HrefAttribute .

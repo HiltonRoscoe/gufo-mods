@@ -1,0 +1,8 @@
+{
+  "title": "MODS and MARCXML",
+  "modules": {
+    "foundational": "foundational.ttl",
+    "language": "language.ttl",
+    "alignment": "alignment.ttl"
+  }
+}

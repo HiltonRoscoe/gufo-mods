@@ -1,0 +1,197 @@
+@prefix mods: <https://hiltonroscoe.com/ns/gufo/mods#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix xml1: <https://hiltonroscoe.com/ns/gufo/xml#> .
+@prefix xlink: <https://hiltonroscoe.com/ns/gufo/xlink#> .
+@prefix cq: <https://hiltonroscoe.com/ns/gufo/cq#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/mods#language-cq> a owl:Ontology ;
+    dc:title "gUFO-MODS and MARCXML competency questions"@en ;
+    rdfs:comment "Positives are entailments. Negatives are inconsistency probes or an asserted disjointness."@en .
+
+mods:cq-language a cq:Question ;
+    cq:id "mods-language-is-formal" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX mods: <https://hiltonroscoe.com/ns/gufo/mods#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        PREFIX gufo: <http://purl.org/nemo/gufo#>
+        PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+        ASK {
+            mods:mods38Language a mods:ModsLanguage .
+            mods:ModsLanguage rdfs:subClassOf markup:FormalLanguage .
+            mods:ModsLanguage a gufo:AbstractIndividualType .
+            mods:mods38 markup:defines mods:mods38Language .
+        }
+        """ .
+
+mods:cq-title a cq:Question ;
+    cq:id "title-is-top-level-element" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX mods: <https://hiltonroscoe.com/ns/gufo/mods#>
+        PREFIX gufo: <http://purl.org/nemo/gufo#>
+        PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+        ASK {
+            mods:titleInfo a mods:TopLevelElementType .
+            mods:titleInfo rdfs:subClassOf mods:ModsElement .
+            mods:titleInfo a gufo:SubKind .
+            mods:sampleTitle a mods:titleInfo .
+            mods:sampleRecord mods:hasModsElement mods:sampleTitle .
+            mods:sampleRecord mods:hasRecordInfo mods:sampleRecordInfo .
+        }
+        """ .
+
+mods:cq-field-text a cq:Question ;
+    cq:id "leader-text-is-a-quality" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX mods: <https://hiltonroscoe.com/ns/gufo/mods#>
+        PREFIX gufo: <http://purl.org/nemo/gufo#>
+        PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+        ASK {
+            mods:FieldText rdfs:subClassOf gufo:Quality .
+            mods:fieldText rdfs:subPropertyOf gufo:hasQualityValue .
+            mods:sampleLeaderText gufo:inheresIn mods:sampleLeader .
+            mods:sampleLeader a mods:MarcLeader .
+        }
+        """ .
+
+mods:cq-alignment a cq:Question ;
+    cq:id "element-aligns-with-xml-element" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX mods: <https://hiltonroscoe.com/ns/gufo/mods#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
+        PREFIX xlink: <https://hiltonroscoe.com/ns/gufo/xlink#>
+        ASK {
+            mods:ModsElement markup:alignsWith xml1:Element .
+            mods:ModsRecord markup:alignsWith xml1:Document .
+            mods:XlinkHref markup:alignsWith xlink:HrefAttribute .
+        }
+        """ .
+
+mods:cq-enums a cq:Question ;
+    cq:id "closed-tokens" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX mods: <https://hiltonroscoe.com/ns/gufo/mods#>
+        ASK {
+            mods:encodingW3cdtf a mods:DateEncoding .
+            mods:pointStart a mods:DatePoint .
+            mods:qualifierApproximate a mods:DateQualifier .
+            mods:usagePrimary a mods:UsageValue .
+            mods:bibliographicRecord a mods:MarcRecordType .
+            mods:xmlSchemaLevel a mods:MarcValidationLevel .
+        }
+        """ .
+
+mods:cq-elements-disjoint a cq:Question ;
+    cq:id "mods-element-not-marc-element" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left mods:ModsElement ;
+    cq:right mods:MarcXmlElement .
+
+mods:cq-languages-disjoint a cq:Question ;
+    cq:id "mods-language-not-marc-language" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left mods:ModsLanguage ;
+    cq:right mods:MarcXmlLanguage .
+
+mods:cq-publication a cq:Question ;
+    cq:id "publication-is-not-a-language" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix mods: <https://hiltonroscoe.com/ns/gufo/mods#> .
+        @prefix owl: <http://www.w3.org/2002/07/owl#> .
+        <https://hiltonroscoe.com/ns/gufo/mods#probe-publication> a owl:Ontology .
+        mods:mods38 a mods:ModsLanguage .
+        """ .
+
+mods:cq-two-info a cq:Question ;
+    cq:id "record-info-at-most-once" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix mods: <https://hiltonroscoe.com/ns/gufo/mods#> .
+        @prefix owl: <http://www.w3.org/2002/07/owl#> .
+        <https://hiltonroscoe.com/ns/gufo/mods#probe-record-info> a owl:Ontology .
+        mods:hasRecordInfo a owl:ObjectProperty .
+        mods:probeInfoA a mods:recordInfo .
+        mods:probeInfoB a mods:recordInfo .
+        mods:probeRecord a mods:ModsRecord ;
+            mods:hasRecordInfo mods:probeInfoA ;
+            mods:hasRecordInfo mods:probeInfoB .
+        [ a owl:AllDifferent ; owl:members ( mods:probeInfoA mods:probeInfoB ) ] .
+        """ .
+
+mods:cq-empty a cq:Question ;
+    cq:id "record-needs-an-element" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix mods: <https://hiltonroscoe.com/ns/gufo/mods#> .
+        @prefix owl: <http://www.w3.org/2002/07/owl#> .
+        @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+        <https://hiltonroscoe.com/ns/gufo/mods#probe-empty> a owl:Ontology .
+        mods:hasModsElement a owl:ObjectProperty .
+        mods:EmptyProbeRecord rdfs:subClassOf mods:ModsRecord .
+        mods:EmptyProbeRecord rdfs:subClassOf [
+            a owl:Restriction ;
+            owl:onProperty mods:hasModsElement ;
+            owl:maxCardinality 0
+        ] .
+        mods:emptyProbe a mods:EmptyProbeRecord .
+        """ .
+
+mods:cq-both-records a cq:Question ;
+    cq:id "one-record-is-not-both-languages" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix mods: <https://hiltonroscoe.com/ns/gufo/mods#> .
+        @prefix owl: <http://www.w3.org/2002/07/owl#> .
+        <https://hiltonroscoe.com/ns/gufo/mods#probe-both> a owl:Ontology .
+        mods:sampleRecord a mods:MarcXmlRecord .
+        """ .
+
+mods:cq-extra-point a cq:Question ;
+    cq:id "date-point-is-closed" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix mods: <https://hiltonroscoe.com/ns/gufo/mods#> .
+        @prefix owl: <http://www.w3.org/2002/07/owl#> .
+        <https://hiltonroscoe.com/ns/gufo/mods#probe-point> a owl:Ontology .
+        mods:extraPoint a mods:DatePoint .
+        [ a owl:AllDifferent ; owl:members ( mods:extraPoint mods:pointStart mods:pointEnd ) ] .
+        """ .
+
+mods:cq-extra-type a cq:Question ;
+    cq:id "top-level-elements-are-closed" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix mods: <https://hiltonroscoe.com/ns/gufo/mods#> .
+        @prefix owl: <http://www.w3.org/2002/07/owl#> .
+        <https://hiltonroscoe.com/ns/gufo/mods#probe-element-type> a owl:Ontology .
+        mods:extraElementType a mods:TopLevelElementType .
+        [ a owl:AllDifferent ; owl:members ( mods:extraElementType mods:titleInfo mods:name mods:typeOfResource mods:genre mods:originInfo mods:language mods:physicalDescription mods:abstract mods:tableOfContents mods:targetAudience mods:note mods:subject mods:classification mods:relatedItem mods:identifier mods:location mods:accessCondition mods:part mods:extension mods:recordInfo ) ] .
+        """ .

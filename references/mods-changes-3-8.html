@@ -1,0 +1,108 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
+                        "http://www.w3.org/TR/html40/loose.dtd">
+<html><!-- InstanceBegin template="/Templates/mods.dwt" codeOutsideHTMLIsLocked="false" -->
+<head>
+<!-- InstanceBeginEditable name="doctitle" -->
+<title>Changes for MODS Version 3.8 : Metadata Object Description Schema: MODS (Library of Congress)</title>
+<!-- InstanceEndEditable -->
+<!-- InstanceBeginEditable name="head" -->
+<meta name="keywords" content="mods  metadata object description schema changes version 3.8 library congress xml">
+<meta name="description" content="Changes for MODS Version 3.8 (Metadata Object Description Schema: MODS)">
+<style type="text/css">
+<!--
+.style1 {font-size: x-small}
+-->
+</style>
+<!-- InstanceEndEditable -->
+<meta http-equiv="content-type" content="text/html; charset=utf-8">
+<link rel="stylesheet" href="/standards/mods/mods-print.css" type="text/css" media="print">
+<style type="text/css">
+@import url(/standards/mods/mods.css);
+</style>
+<script src="//assets.adobedtm.com/dac62e20b491e735c6b56e64c39134d8ee93f9cf/satelliteLib-6b47f831c184878d7338d4683ecf773a17973bb9.js"></script>
+</head>
+<body link="#000099" vlink="#0066CC" bgcolor="#FFFFFF"><a href="https://www.loc.gov/cdn-cgi/content?id=Z3sPcsr_tUqRGqJqsOvcr03iSLXdJHPRwfRgB.Ai6rE-1796905267.694661-1.2.1.1-d4L5_acdkTp0PQy5CcgGcNw5LOhlZfITS1V_kC82587jYNNkHbKhAv8.gUmV6b1_" aria-hidden="true" rel="nofollow noopener" style="display: none !important; visibility: hidden !important"></a>
+<table class="layout2">
+  <tr>
+    <td class="top-breadcrumbs"><a id="skip" href="#skip_menu">&nbsp;</a><a href="https://www.loc.gov/">The Library of Congress</a> &raquo; <a href="/standards/">Standards</a> &raquo; <a href="/mods/">MODS Official Web Site</a></td>
+  </tr>
+  <tr>
+    <td><a href="/standards/mods/"><img src="/standards/mods/images/mods-bar-760.gif" alt="Metadata Object Description Schema: Official Web Site" width="760" height="41" border="0"></a></td>
+  </tr>
+  <tr>
+    <td><a href="/standards/mods/">HOME</a> &gt;&gt; <!-- InstanceBeginEditable name="topbreadcrumb" -->MODS 3.8 Changes <!-- InstanceEndEditable --><a name="skip_menu"></a><!-- InstanceBeginEditable name="content" -->
+<h1>Approved Changes MODS 3.8 (May 5th, 2022)</h1>
+<ol>
+<li><strong>Remove controlled-list restriction on authority attribute  from 
+  <placeTerm> <geographic Code>
+  &lt;placeTerm&gt;, &lt;geographicCode&gt;, and &lt;languageTerm&gt;</strong><br> 
+--People occasionally want to use a legitimate value that is not on a controlled list, for one of these three. </li>
+<br>
+<li><strong>Add @otherTypeAuth,  @otherTypeAuthURI, and @otherTypeURI 
+  <titleInfo>
+  to &lt;titleInfo&gt;</strong><br>
+  --&lt;titleInfo&gt;and&nbsp;&lt;relatedItem&gt; both have attribute  @otherType. &nbsp;&lt;relatedItem&gt;&nbsp;has the following three attributes  in addition, intended to complement @otherType: @otherTypeAuth, @otherTypeAuthURI,  and&nbsp;@otherTypeURI.  &lt;titleInfo&gt;&nbsp;does not have these  attributes, and so they will be added to &lt;titleInfo&gt; for consistency with  &lt;relatedItem&gt;.</li>
+	  <br>
+<li><strong>Add &lt;agent&gt; element as a subelement of &lt;originInfo&gt;</strong><br />
+  --For an &lt;originInfo&gt; instance, the &ldquo;event&rdquo; might be publication, manufacture, distribution, or production. Any of these may have an associated agent. However, currently in all cases the agent can only be represented as &lt;publisher&gt; because there is no &lt;originInfo&gt; element for any other agent type. For example, a manufacturer (for a manufacturing event) must be represented as publisher, which is confusing. Adding a generic &lt;agent&gt; element would allow the manufacturer to be represented by that element rather than the &lt;publisher&gt; element.</li>
+<br>
+	  <li><strong>Add authority attributes to 1) &lt;accessCondition&gt; and 2) &lt;name&gt;&lt;affiliation&gt;</strong> <br>
+	    ----To support controlled vocabularies for  (1) rights and access, such as rightsstatements.org; and (2) identifiers for research organizations, such as https://ror.org</li>
+	  <br>
+
+		<li><strong>Add the @usage attribute to &lt;recordInfo&gt;</strong><br>
+		  
+		  --You might get data (one or more&nbsp; MODS records) from a provider which you use/consolidate to create a new record.&nbsp; &lt;recordInfo&gt; for the new record is the &ldquo;primary&rdquo; &lt;recordInfo&gt; but you may also want to include &lt;recordInfo&gt; elements for the provided records. So there will be two (or more) &lt;recordInfo&gt; elements, and you indicate which one is primary: @usage=&rdquo;primary&rdquo; for the primary &lt;recordInfo&gt;.</li>
+<br>
+	  <li><strong>Add the @IDref attribute to any element that has the @ID attribute. Add the @ID and @idref attributes to  top-level elements that have neither.</strong> </li><br>
+		<li><strong>Add &lt;placeIdentifier&gt; as a subelement of &lt;originInfo&gt;&lt;place&gt;</strong><br/>
+	    --A RWO  identifier for a place should be expressed as &lt;placeIdentifier&gt;.  &lt;placeIdentifier&gt; contains a URI that identifies a description of an entity,  sometimes referred to as a Thing, a Real World Object or RWO, whether actual or  conceptual.&nbsp; When dereferenced, the URI points to a description of that  entity.</li>
+<br>
+	  <li><strong>Add &lt;cartographics&gt; as a subelement of &lt;originInfo&gt;&lt;place&gt;</strong>
+  <br>
+  --This  will allow a place to be specified in terms of cartographics--for example for  locations with no precise names, e.g, archeological sites. &lt;place&gt;  currently is now &lt;place&gt;&lt;placeTerm&gt;. &lt;place&gt; can now be  expressed as (1) &lt;place&gt;&lt;placeTerm&gt;; (2) &lt;place&gt;&lt;cartographics&gt;;  (3) a URI expressed as&lt;place&gt;&lt;placeIdentifier&gt;; or (4) any  combination of the above.</li><br>
+		<li><strong>Add @stateType attribute to &lt;subject&gt;&lt;hierarchicalGeographic&gt;&lt;state&gt;</strong><br/>
+		  --The name of this subelement &lt;state&gt; is intended as a generalization of the specific term used in various countries: state, province, canton, Länder, etc. It is not intended to imply that a particular such entity is necessarily referred to as&nbsp; &ldquo;state.&rdquo; <br />
+		  &lt;state&gt; with @stateType would allow for specifying which type.<br />
+		</li>
+<br>
+		<li><strong>Add &lt;displayDate&gt; as subelement of &lt;originInfo&gt;</strong><br/>
+	    --Currently an &lt;originInfo&gt; date is supplied in machine-readable form. &lt;displayDate&gt; would allow a date to be represented in human-readable form.</li>
+	
+<br>
+	 <li><strong>Add @eventTypeURI attribute to &lt;originInfo&gt;</strong></li>
+<br>
+	  <li>
+  <strong>Deprecate @usage value &quot;primary display&quot;&nbsp; for &lt;location&gt;&lt;url&gt;</strong><br />
+  --See discussion at <a href="https://listserv.loc.gov/cgi-bin/wa?A2=ind1005&L=MODS&P=2400">https://listserv.loc.gov/cgi-bin/wa?A2=ind1005&amp;L=MODS&amp;P=2400</a>. The value &quot;primary display&quot; was unofficially deprecated in 2010 but should be explicitly deprecated in the schema.
+</li><br>
+	  <li><strong>Remove all (16) occurrences of @fixed attributes. In each case add a single-value controlled list, where the value is the current value of the @fixed attribute</strong><br/>
+		  --In all cases of  @fixed attribute within the MODS schema, the intent was that if the attribute was supplied it had the fixed value; if not supplied the value is unknown. However, @fixed attribute has a somewhat different meaning: @fixed means that the attribute assumes the value of @fixed whether supplied or not (and if supplied must have that value).<br>
+	</li>
+	  <br>
+	 <li><strong>Add @type attribute to &lt;extension&gt;</strong> <br>
+	   --A MODS record might  include multiple extensions. A specific application might be interested in  extensions of a particular nature. Currently there is no way to determine  if a particular extension is of interest, without following the link to to and  examining the extension.&nbsp;@type will provide a hint, so that the  application can more easily find extensions that are of interest and bypass  those that are not. </p></li>
+<br>
+	
+</ol>
+
+
+
+      <!-- InstanceEndEditable -->
+<HR noshade size="1">
+</td>
+</tr>
+<tr>
+<td><a href="/standards/mods/">HOME</a> &gt;&gt; <!-- InstanceBeginEditable name="bottombreadcrumb" -->Changes for MODS Version 3.8 <!-- InstanceEndEditable -->
+  <p><strong>Questions and comments:<br>
+  </strong>
+              <a href="/cdn-cgi/l/email-protection#600e040d130f200c0f034e070f16">Contact Us</a> (
+              <!-- #BeginDate format:Am1 -->July 6, 2022<!-- #EndDate -->
+      )
+      <br>
+      <a href="/legal/">Legal</a> | <a href="/legal/standard-disclaimer-for-external-links/">External Link Disclaimer</a></p></td>
+  </tr>
+</table>
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>if(window['_satellite']){_satellite.pageBottom();}</script>
+</body>
+<!-- InstanceEnd --></html>

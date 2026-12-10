@@ -1,0 +1,49 @@
+@prefix mods: <https://hiltonroscoe.com/ns/gufo/mods#> .
+@prefix cit: <https://hiltonroscoe.com/ns/gufo/citation#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Citation records. Not loaded by the reasoner.
+# citedEdition differs from modeledEdition, so this module does not owl:imports those ontologies.
+
+<https://hiltonroscoe.com/ns/gufo/mods#citations> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/mods#> , <https://hiltonroscoe.com/ns/gufo/citation#> ;
+    dc:title "gUFO-MODS and MARCXML citations"@en ;
+    rdfs:comment "T2 records. The properties are bookkeeping. They add no domain class."@en .
+
+mods:citedXml a markup:ReferencedPublication ;
+    rdfs:label "XML, as cited by MODS"@en ;
+    cit:citedEdition "XML, named without an edition date" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xml#> .
+
+<https://hiltonroscoe.com/ns/gufo/xml#> cit:modeledEdition "XML 1.0 Fifth Edition, 26 November 2008" .
+
+mods:citedXsdStructures a markup:ReferencedPublication ;
+    rdfs:label "XML Schema structures, as cited by MODS"@en ;
+    cit:citedEdition "W3C XML schema language, structures, named without an edition date" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xsdstr#> .
+
+<https://hiltonroscoe.com/ns/gufo/xsdstr#> cit:modeledEdition "XSD 1.1 Part 1: Structures, 5 April 2012" .
+
+mods:citedXsdDatatypes a markup:ReferencedPublication ;
+    rdfs:label "XML Schema datatypes, as cited by MODS"@en ;
+    cit:citedEdition "W3C XML schema language, datatypes, named without an edition date" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xsddt#> .
+
+<https://hiltonroscoe.com/ns/gufo/xsddt#> cit:modeledEdition "XSD 1.1 Part 2: Datatypes, 5 April 2012" .
+
+mods:citedXlink a markup:ReferencedPublication ;
+    rdfs:label "XLink, as cited by MODS"@en ;
+    cit:citedEdition "XLink, named by xlink:href without an edition date" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xlink#> .
+
+<https://hiltonroscoe.com/ns/gufo/xlink#> cit:modeledEdition "XLink 1.1, W3C Recommendation 6 May 2010" .
+
+mods:citedXslt a markup:ReferencedPublication ;
+    rdfs:label "XSLT, as cited by MODS"@en ;
+    cit:citedEdition "a stylesheet, named without an XSLT edition date" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xslt30#> .
+
+<https://hiltonroscoe.com/ns/gufo/xslt30#> cit:modeledEdition "XSLT 3.0, W3C Recommendation 8 June 2017" .

@@ -1,0 +1,501 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>Common Attributes (MODS User Guidelines Version 3, Metadata Object Description Schema, Standards, Library of Congress)</title>
+<meta name="keywords" content="common attributes, MODS, MODS Version 3, user guidelines, version 3, v 3, element, Metadata Object Description Schema, Library of Congress, xml" />
+<meta name="description" content="Certain attributes defined in the MODS schema are used by multiple (but not necessarily all) elements. This page provides links (anchors) used by the MODS Guidelines when describing elements that use these attributes." />
+
+<link rel="dc.relation.isPartOf" href="//www.loc.gov/standards/mods/userguide/" title="MODS User Guidelines, Version 3 (Metadata Object Description Schema)" />
+<meta name="dc.subject" content="MODS" />
+<meta name="dc.subject" content="Metadata Object Description Schema" />
+<meta name="dc.subject" content="common attributes" />
+<meta name="dc.subject" content="MODS elements" />
+<meta name="dc.subject" content="MODS, Version 3" />
+<meta name="dc.subject" content="user guidelines" />
+<meta name="dc.subject" content="MODS Editorial Committee" />
+<meta name="dc.type" content="webpage" />
+<meta name="dc.language" content="eng" />
+<meta name="dc.identifier" content="https://www.loc.gov/standards/mods/userguide/name.html" />
+
+<meta http-equiv="content-type" content="text/html; charset=utf-8" />
+<link rel="stylesheet" media="print" type="text/css" href="./css/mods-v3-print.css" />
+<style type="text/css">
+@import url(./css/mods-v3.css);
+</style>
+
+<script src="//assets.adobedtm.com/dac62e20b491e735c6b56e64c39134d8ee93f9cf/satelliteLib-6b47f831c184878d7338d4683ecf773a17973bb9.js"></script>
+</head>
+<body><a href="https://www.loc.gov/cdn-cgi/content?id=N.Wu9RvDJeM9MAILiq4pebf2AsipKiDtcdPHFhRl0UA-1796905295.2533736-1.2.1.1-gK7UFRP4zACHKDhW0pJaUTUSFz5M_nl7.kJWixpMnn3jd.V8ZUd_PairrLwh8wmM" aria-hidden="true" rel="nofollow noopener" style="display: none !important; visibility: hidden !important"></a>
+<!-- Begin Header Table -->
+<table class="header">
+
+  <tr><td class="left"><a id="skip" href="#skip_menu">skip navigation</a><a href="//www.loc.gov/">The
+      Library of Congress</a> &raquo; <a href="//www.loc.gov/standards/">Standards</a> &raquo; <a href="/standards/mods/">MODS Official Web Site</a></td>
+    <td class="right">
+	<form style="margin-bottom:0;" action="https://www.loc.gov/search/" accept-charset="utf-8" name="seek1" method="get">
+<select name="fa" tabindex="1">
+<option value="partof:standards (mods)" selected>MODS Pages</option>
+<option value="partof:standards at the library of congress">Standards Pages</option>
+<option value="">All Library Pages</option>
+</select>
+<input type="text" name="q" id="keyword" size="18" value="" tabindex="2" />
+<input name="search_button" id="search_button" tabindex="3" type="submit" value="GO" /></form></td>
+</tr>
+</table>
+<!-- End Header Table -->
+<table class="layout">
+<tr><td><div class="header"><a href="/standards/mods/"><img src="../images/mods-bar-760.gif" alt="Metadata Object Description Schema: Official Web Site" width="760" height="41" border="0" /></a>
+<p class="top-menu"><a href="index.html">MODS User Guidelines (ver. 3) Home</a> &raquo;
+  <!-- Update breadcrumb with name of element, class=selected -->
+  <!-- Update breadcrumb with name of element, class=selected -->
+  <a href="generalapp.html">Top-level Elements and Attributes</a> &raquo;
+  <!-- Update breadcrumb with name of element, class=selected -->
+  <span class="selected">Top-level Element: </span>
+  <!-- Update breadcrumb with name of element, class=selected --> 
+      <span class="selected">&lt;name&gt;</span></p></div>
+
+    <!-- End breadcrumb -->
+<!-- Skip menu anchor -->
+<a name="skip_menu"></a>
+<!-- End Skip menu anchor -->
+<!-- Element in H1 and MODS title inside span -->
+<h1><strong id="docs-internal-guid-2b179765-7fff-dc89-31d5-f4384c31f087">MODS Schema - Common Attributes</strong></h1>
+<table class="elements">
+  <tbody>
+    <tr>
+      <th width="23%" scope="col">Element</th>
+      <td width="77%" scope="col"><strong><em>Common attributes</em></strong></td>
+    </tr>
+    <tr>
+      <th scope="row">Definition</th>
+      <td scope="col">Certain attributes defined in the MODS schema are used by multiple (but not necessarily all) elements. This page provides links (anchors) used by the <a href="/standards/mods/userguide/">MODS Guidelines</a> when describing elements that use these attributes.</td>
+    </tr>
+    <tr>
+      <th scope="row">Attributes</th>
+      <td>Language-related: <a href="#lang">lang</a>; <a href="#xml:lang">xml:lang</a>; <a href="#script">script</a>; <a href="#transliteration">transliteration</a><br />
+        Date: <a href="#encoding">encoding</a>; <a href="#point">point</a>; <a href="#keyDate">keyDate</a>; <a href="#qualifier">qualifier</a>; <a href="#calendar">calendar</a><br />
+        
+        </strong>Linking:<em> </em>
+	  <a href="#ID">ID</a>; 
+	  <a href="#IDREF">IDREF</a>; 
+	  <a href="#xlink:href">xlink:href</a>; 
+	  <a href="#altRepGroup">altRepGroup</a>; 
+	  <a href="#nameTitleGroup">nameTitleGroup</a><br />
+	  
+	  
+        </strong>Authority:<em> </em><a href="#authority">authority</a>; <a href="#authorityURI">authorityURI</a>; <a href="#valueURI">valueURI</a><strong><br />
+        </strong>Miscellaneous: <a href="#displayLabel">displayLabel</a>; <a href="#altFormat">altFormat and contentType</a>; <a href="#usage">usage</a>; <a href="#shareable">shareable</a>; <a href="#supplied">supplied</a>; <a href="#typeURI">typeURI</a></td>
+    </tr>
+  </tbody>
+</table>
+<h2>Language-Related Attributes</h2>
+<h3 id="lang">lang</h3>
+<p>@lang indicates the language of the content of an element, using a code from <a href="https://www.loc.gov/standards/iso639-2/">ISO 639-2/b</a>.</p>
+<h4>Example</h4>
+<div class="example">
+  <div class="indent1">&lt;name type=&quot;personal&quot;&gt;</div>
+  <div class="indent2">&lt;namePart type=&quot;given&quot;&gt;Jack&lt;/namePart&gt;</div>
+  <div class="indent3">&lt;namePart type=&quot;family&quot;&gt;May&lt;/namePart&gt;<br />
+    &lt;namePart type=&quot;termsOfAddress&quot;&gt;I&lt;/namePart&gt;<br />
+    &lt;description <strong>lang=&quot;eng&quot;</strong>&gt;District Commissioner&lt;/description&gt;<br />
+    &lt;description <strong>lang=&quot;fre&quot;</strong>&gt;Préfet de région&lt;/description&gt;</div>
+  <div class="indent2"></div>
+<div class="indent1">&lt;/name&gt;</div>
+</div>
+<h3 id="xml:lang">xml:lang</h3>
+<p>@xml:lang serves the same purpose as @lang, but follows the W3C documentation that indicates using the <a href="https://www.iana.org/assignments/language-subtag-registry/language-subtag-registry">IANA language subtag registry</a>, which includes codes from the ISO language and script standards.</p>
+<h4>Example</h4>
+<div class="example">
+  <div class="indent1">&lt;titleInfo <strong>xml:lang=&quot;fr&quot;</strong> type=&quot;translated&quot;&gt;</div>
+  <div class="indent2">    &lt;nonSort&gt;L'&lt;/nonSort&gt;<br />      
+    &lt;title&gt;homme qui voulut être roi&lt;/title&gt;</p>
+    </strong></div>
+  <div class="indent2"></div>
+  <div class="indent1">&lt;/titleInfo&gt;</div>
+</div>
+<h3 id="script">script</h3>
+<p>Indicates the script used for an element, using codes from <a href="http://www.unicode.org/iso15924/">ISO 15924</a> (Code for the representation of names of scripts).</p>
+<h4>Example</h4>
+<div class="example">
+  <div class="indent1">&lt;titleInfo lang=&quot;rus&quot; <strong>script=&quot;Latn&quot;</strong>&gt;</div>
+  <div class="indent2"> &lt;title&gt;Geodezii︠a︡ i fotogrammetrii︠a<strong>︡</strong>&lt;/title&gt;</div>
+  <div class="indent2"></div>
+  <div class="indent1">&lt;/titleInfo&gt;</div>
+</div>
+
+<h3 id="transliteration">transliteration</h3>
+<p>Indicates the transliteration technique used for an element. See <a href="https://www.loc.gov/catdir/cpso/roman.html">https://www.loc.gov/catdir/cpso/roman.html</a> for suggested values.</strong></p>
+<h4>Example</h4>
+<div class="example">
+  <div class="indent1">&lt;name type=&quot;personal&quot; lang=&quot;chi&quot; <strong>transliteration=&quot;chi-alalc97&quot;</strong> altRepGroup=&quot;1&quot;&gt;</div>
+  <div class="indent2"> &lt;namePart type=&quot;given&quot;&gt;Han&lt;/namePart&gt;<br />    &lt;namePart type=&quot;family&quot;&gt;Ye&lt;/namePart&gt;</div>
+  <div class="indent2"></div>
+  <div class="indent1">&lt;/name&gt;</div>
+    <div class="indent1">&lt;name lang=&quot;chi&quot; script=&quot;Hant&quot; altRepGroup=&quot;1&quot;&gt;</div>
+  <div class="indent2"> &lt;namePart type=&quot;given&quot;&gt;瀚&lt;/namePart&gt;<br />    &lt;namePart type=&quot;family&quot;&gt;葉&lt;/namePart&gt;</div>
+  <div class="indent2"></div>
+  <div class="indent1">&lt;/name&gt;</div>
+</div>
+<p class="backtotop"><a href="#skip_menu">Top</a></p>
+<h2 id="date">Date Attributes</h2>
+<p>These attributes are used with date elements: &lt;dateIssued&gt;, &lt;dateCreated), &lt;dateCaptured&gt;, etc.</p>
+<h3 id="encoding">encoding</h3>
+<p>@encoding indicates how the date is encoded and is one of the following values:</p>
+<ul>
+  <li>    <strong><em>w3cdtf</em></strong> – indicates the encoding specified by the W3C profile of ISO 8601, <a href="http://www.w3c.org/TR/NOTE-datetime" class="external">Date and Time Formats.</a> It specifies the extended format for dates using delimiters, e;g; 1985-01-20.  </li>
+  <li><strong><em>iso8601</em></strong> – Indicates ISO 8601 encoding using &quot;basic&quot; format - no delimiters, e.g. 19850120.</strong></li>
+  <li><em><strong>marc</strong></em> – formatted according to MARC 21 rules in field 008/07-14 for dates of publication/issuance. Thus, this would only apply to &lt;dateIssued&gt;. See Legal Characters section under field 008/06 of <a href="/marc/bibliographic/bd008a.html">MARC Bibliographic</a>.</li>
+  <li><strong><em>edtf</em></strong> – For dates coded according to Extended Date/Time Format (reference pending) which extends ISO 8601 to express special forms of dates that are not covered.</li>
+  <li><strong><em>temper</em></strong> – For dates coded according to <a href="http://tools.ietf.org/id/draft-kunze-temper-01.txt" class="external">Temporal Enumerated Ranges.</a></li>
+  </ul>
+<h4>Examples</h4>
+<div class="example">
+  <div class="indent1">&lt;dateIssued <strong>encoding=&quot;marc&quot;</strong>&gt;19uu&lt;/dateIssued&gt;</div>
+  <div class="indent1">&lt;dateIssued <strong>encoding=&quot;w3cdtf&quot;</strong>&gt;2004-06-04T12:12:12&lt;/dateIssued&gt;</div>
+    <div class="indent1">&lt;dateIssued <strong>encoding=&quot;iso8601&quot;</strong>&gt;20040604T121212&lt;/dateIssued&gt;</div>
+      <div class="indent1">&lt;dateOther <strong>encoding=&quot;edtf&quot;</strong>&gt;1984/1986&lt;/dateOther&gt;</div>
+        <div class="indent1">&lt;dateCreated <strong>encoding=&quot;temper&quot;</strong>&gt;1860~ &lt;/dateCreated&gt;</div>
+</div>
+
+<h3 id="point">point</h3>
+<p>When @point is included, that means that the activity (creation, etc.) occurred over a date interval rather than on a single date. @point has the following values:</p>
+<ul>
+  <li><strong><em>start</em></strong> – Indicates that this value is the start date.</li>
+  <li><strong><em>end</em></strong> – Indicates that this value is the end date.</li>
+</ul>
+<p>If @point is not included, the activity assumed to have occurred on a single date.</p>
+<h4>Example</h4>
+<div class="example">
+  <div class="indent1">&lt;originInfo&gt;</div>
+  <div class="indent2"> &lt;dateOther <strong>point=&quot;start&quot;&gt;</strong>20011008&lt;/dateOther&gt;<strong><br />
+    </strong>&lt;dateOther <strong>point=&quot;end&quot;&gt;</strong>20011027&lt;/dateOther&gt;</div>
+  <div class="indent2"></div>
+  <div class="indent1">&lt;/originInfo&gt;</div>
+  <div class="indent1"></div>
+</div>
+<p>If an activity of a given type (e.g. &quot;capture&quot;) occurs more than once, each should be represented within separate instances of &lt;originInfo&gt;. If an activity has a start and end, the pair is to be represented within the same instance of &lt;originInfo&gt;.</p>
+<h4>Example</h4>
+<div class="example">
+  <div class="indent1">&lt;originInfo&gt;</div>
+  <div class="indent2"> &lt;dateCreated&gt;20020702&lt;/dateCreated&gt; <strong><br />
+  </strong>&lt;datePublished&gt;20021203&lt;/datePublished&gt;</div>
+  <div class="indent2"></div>
+  <div class="indent1">&lt;/originInfo&gt;</div>
+  <div class="indent1"></div>
+
+  <div class="indent1">&lt;originInfo&gt;</div>
+  <div class="indent2"> &lt;dateCreatedCaptured point=&quot;start&quot;&gt;20020702&lt;/dateCreatedCaptured&gt; <strong><br />
+  </strong>&lt;datePublishedCaptured point=&quot;end&quot;&gt;20021203&lt;/datePublishedCaptured&gt;</div>
+  <div class="indent2"></div>
+  <div class="indent1">&lt;/originInfo&gt;</div>
+  <div class="indent1"></div>
+</div>
+<h3 id="keyDate">keyDate</h3>
+<p>The only value for @keyDate is &quot;yes&quot; to indicate that a particular date is distinguished among several dates. The sense in which the date is a &quot;key&quot; date depends on the application. @keyDate can be useful for sorting and display.</p>
+<h4>Example</h4>
+<div class="example">
+  <div class="indent1">&lt;originInfo eventType=&quot;manufacture&quot;&gt;</div>
+  <div class="indent2"> &lt;dateOther type=&quot;manufacture&quot; <strong>keyDate=&quot;yes&quot;</strong>&gt;1922&lt;/dateOther&gt; </div>
+  <div class="indent2"></div>
+  <div class="indent1">&lt;/originInfo&gt;</div>
+  <div class="indent1"></div>
+</div>
+<h3 id="qualifier">qualifier</h3>
+<p>The following values are defined for @qualifier:</p>
+<ul>
+  <li>    <strong><em>approximate</em></strong> – The date is approximate (not guaranteed to be exact).  </li>
+  <li>    <strong><em>inferred</em></strong> – The date has not been transcribed directly from the resource.  </li>
+  <li>    <strong><em>questionable</em></strong> – The date is questionable, e.g. &quot;1972?&quot;.</li>
+  </ul>
+<h4>Example</h4>
+<div class="example">
+  <div class="indent1">&lt;originInfo eventType=&quot;manufacture&quot;&gt; </div>
+  <div class="indent2"> &lt;publisher&gt;Kinsey Printing Company&lt;/publisher&gt;<br />
+  &lt;dateOther type=&quot;manufacture&quot; keyDate=&quot;yes&quot; <strong>qualifier=&quot;inferred&quot;</strong>&gt;1922&lt;/dateOther&gt;</div>
+  <div class="indent2"></div>
+  <div class="indent1">&lt;/originInfo&gt;</div>
+  <div class="indent1"></div>
+</div>
+<h3 id="calendar">calendar</h3>
+<p>@calendar may be used to supply an alternative calendar (the default is &quot;gregorian&quot;).</p>
+<h4>Example</h4>
+<div class="example">
+  <div class="indent1">&lt;dateCreated <strong>calendar=&quot;hebrew&quot;</strong>&gt;5777-11-25&lt;/dateCreated&gt;</div>
+  <div class="indent1"></div>
+</div>
+<p class="backtotop"><a href="#skip_menu">Top</a></p>
+
+
+<h2>Linking attributes</h2>
+
+
+
+<h3 id="ID">ID</h3>
+<p>@ID, which is of type xs:ID (in the xs: namespace, http://www.w3.org/2001/XMLSchema), is used to attach an identifier to an element; the identifier acts as an anchor so that the element may be linked to from outside the MODS instance.</p>
+<h4>Example</h4>
+<div class="example">
+  <div class="indent1">&lt;relatedItem type=&quot;constituent&quot; <strong>ID=&quot;DMD_disc01_tr001&quot;</strong>&gt;</div>
+  <div class="indent2">&lt;titleInfo type=&quot;uniform&quot; authority=&quot;naf&quot;&gt;</div>
+  <div class="indent3">title&gt;Chaconne von Vitali&lt;/title&gt; </div>
+  <div class="indent2">&lt;/titleInfo&gt;</div>
+  <div class="indent1">&lt;/relatedItem&gt;</div>
+  <div class="indent1"></div>
+</div>
+
+<h3 id="IDREF">IDREF</h3>
+<p>@IDREF, which is of type xs:IDREF (in the xs: namespace, http://www.w3.org/2001/XMLSchema), is used to reference an ID value in a MODS instance.</p>
+	
+	
+<h4>Example</h4>
+<div class="example">
+  <div class="indent1">&lt;mods&gt;</div>
+	
+  <div class="indent2">&lt;titleInfo&gt;</div>
+  <div class="indent3">&lt;title&gt;3 Viennese arias&lt;/title&gt; </div>
+	<div class="indent3">&lt;subTitle&gt;for soprano, obbligato clarinet in B flat, and piano&lt;/for  soprano, obbligato clarinet in B flat, and piano&lt;/&lt;/title&gt; </div>
+  <div class="indent2">&lt;/titleInfo&gt;</div>
+	
+	 <div class="indent2">&lt;typeOfResource&gt;notated music&lt;/typeOfResource&gt;</div>
+  
+	
+<div class="indent2">&lt;relatedItem type=&quot;constituent&quot;&gt;</div>
+	
+	<div class="indent3">&lt;name type=&quot;personal&quot; ID=&quot;x&quot;&gt;</div>
+	<div class="indent4">&lt;/namePart&gt;Bononcini,  Giovanni,&lt;/namePart&gt; </div>
+	<div class="indent4">&lt;/namePart&gt;1670-1747&lt;/namePart&gt; </div>
+	
+	<div class="indent3">&lt;/name&gt; </div>
+  <div class="indent2">&lt;/relatedItem&gt;</div>
+	
+	
+<div class="indent2">&lt;relatedItem type=&quot;constituent&quot;&gt;</div>
+	
+	<div class="indent3">&lt;titleInfo type=&quot;personal&quot; ID=&quot;x&quot;&gt;</div>
+	<div class="indent4">&lt;/title&gt;Mutio  Scevola. arranged 1984&lt;/namePart&gt; </div>
+	<div class="indent4">&lt;/partName&gt;Adorata  genitrice&lt;/namePart&gt; </div>
+	
+	<div class="indent3">&lt;/titleInfo&gt; </div>
+  <div class="indent2">&lt;/relatedItem&gt;</div>
+	
+	
+	
+  <div class="indent1">&lt;/mods&gt;</div>
+  <div class="indent1"></div>
+</div>
+
+
+
+<h3 id="xlink:href">xlink:href</h3>
+<p>Used to link to external content. In the following example, the &lt;abstract&gt; element is empty, the content of the abstract is in an external file, and a link is provided.</p>
+<h4>Example</h4>
+<div class="example">
+  <div class="indent1">&lt;abstract <strong>xlink:href=&quot;http://xyz.example.org/abstractXYZ&quot;</strong>/&gt;</div>
+</div>
+<p>It is recommended to use xlink:href when linking directly to content (e.g. text files, HTML, PDF, etc.). For linked data resources (i.e. RDF) use @valueURI instead.</p>
+
+<h3 id="altRepGroup">altRepGroup</h3>
+<p>Used to link alternative representations of the same element content, for different languages, scripts, transliterations, and translations. The same attribute value is applied to each of the element instances to be linked. &nbsp;The actual value is arbitrary and has no semantic significance.</p>
+<div class="example">
+  <div class="indent1">&lt;name type=&quot;personal&quot; <strong>script=&quot;Latn&quot; altRepGroup=&quot;8&quot;</strong>&gt;</div>
+  <div class="indent2"> &lt;namePart&gt;Būrī, Muhammad al-Tihāmī,&lt;/namePart&gt; <strong><br />
+  </strong>namePart type=&quot;date&quot;&gt;d. 1827&lt;/namePart&gt;</div>
+  <div class="indent2"></div>
+  <div class="indent1">&lt;/name&gt;</div>
+  <div class="indent1"></div>
+  <div class="indent1">&lt;name type=&quot;personal&quot; <strong>script=&quot;Arab&quot; altRepGroup=&quot;8&quot;</strong>&gt;</div>
+  <div class="indent2"> &lt;namePart&gt;بوري، محمد التهامي،&lt;/namePart&gt;</div>
+  <div class="indent2"></div>
+  <div class="indent1">&lt;/name&gt;</div>
+  <div class="indent1"></div>
+</div>
+
+<h3 id="nameTitleGroup">nameTitleGroup</h3>
+<p>@nameTitleGroup can be used with &lt;name&gt; and &lt;titleInfo&gt; to link a name and a title. The same value is assigned for the name and the title. The actual value is arbitrary and has no semantic significance. It can be used to link names to uniform titles when the name-uniform title combination is an authority-controlled heading.</p>
+<p>In the following example, there are multiple names and multiple titles, and @nameTitleGroup is used to link together one name/title pair.</p>
+<div class="example">
+  <div class="indent1">&lt;titleInfo&gt;</div>
+  <div class="indent2"> &lt;title&gt;Beethoven's Emperor concerto, lecture recital&lt;/title&gt;</div>
+  <div class="indent2"></div>
+  <div class="indent1">&lt;/titleInfo&gt;</div>
+  <div class="indent1"></div>
+</div>
+
+<div class="example">
+  <div class="indent1">&lt;titleInfo type=&quot;uniform&quot; <strong>nameTitleGroup=&quot;1&quot;</strong>&gt;</div>
+  <div class="indent2"> &lt;title&gt;Concertos, piano, orchestra, no. 5, op. 73, E flat major&lt;/title&gt;</div>
+  <div class="indent2"></div>
+  <div class="indent1">&lt;/titleInfo&gt;</div>
+  <div class="indent1"></div>
+  <div class="indent1">&lt;name type=&quot;personal&quot;<strong> nameTitleGroup=&quot;1&quot;</strong>&gt;</div>
+  <div class="indent2"> &lt;namePart&gt;Beethoven, Ludwig van&lt;/namePart&gt;<br />    &lt;namePart type=&quot;date&quot;&gt;1770-1827&lt;/namePart&gt;</div>
+  <div class="indent2"></div>
+  <div class="indent1">&lt;/name&gt;</div>
+  <div class="indent1"></div>
+</div>
+<div class="example">
+  <div class="indent1">&lt;name type=&quot;personal&quot;&gt;</div>
+  <div class="indent2"> &lt;namePart&gt;Sharpe, David&lt;/namePart&gt;</div>
+  <div class="indent2">&lt;role&gt;</div>
+  <div class="indent3">&lt;roleTerm type=&quot;code&quot; authority=&quot;marcrelator&quot;&gt;prf&lt;/roleTerm&gt;</div>
+  <div class="indent2">&lt;/role&gt;</div>
+  <div class="indent1">&lt;/name&gt;</div>
+  <div class="indent1"></div>
+</div>
+
+
+
+
+<p class="backtotop"><a href="#skip_menu">Top</a></p>
+<h2>Authority Attributes</h2>
+<p>authority, @authorityURI,  @valueURI, @type (codeOrText) and element content
+ 
+ may be supplied in any combination (on an element for which these attributes are allowed); that is, a single one of the three attributes, any two, all three, or none, may be supplied.  It is recommended to supply all three if available, for reasons of efficiency, interoperability and functionality.  The receiver of the record may not be able to process either URI but may recognize the @authority string. Conversely, the receiver may be able to follow the @authorityURI or even the @valueURI, but might not recognize the @authority string.  @valueURI should always be supplied if known because it is a more efficient means of obtaining the value and because it may provide the user with additional information about the entity.
+ 
+In addition, the actual value may be supplied (as content of the element) with any combination,  and must be supplied if @valueURI is not supplied, or if either @authority or @authorityURI is supplied. It is recommended to supply the value in any case, for reasons similar to the above.
+ 
+Further,  the element might also allow @type, where the type of @type is codeOrText (and thus its value must be either “code” or “text”) in which case the element value could be a code or could be text  as indicated by the value of @type. @type should be supplied only if the element value is supplied as content. For an element for which @type (codeOrText) is not allowed (e.g. 
+  <topic>) the value is always text.
+
+<p>
+<h3 id="authority">authority</h3>
+<p>The name of an authoritative list of terms for an element whose values are controlled. In the following example &quot;marcrelator&quot; is the name of the controlled list at <a href="/marc/relators/relaterm.html">www.loc.gov/marc/relators/relaterm.html</a></p>
+<h4>Example</h4>
+<div class="example">
+  <div class="indent1">&lt;role&gt;</div>
+  <div class="indent2"> &lt;roleTerm type=&quot;text&quot; <strong>authority=&quot;marcrelator&quot;</strong>&gt;author&lt;/roleTerm&gt;<strong><br />
+    </strong>&lt;roleTerm type=&quot;code&quot; <strong>authority=&quot;marcrelator&quot;</strong>&gt;aut&lt;/roleTerm&gt;</div>
+  <div class="indent2"></div>
+  <div class="indent1">&lt;/role&gt;</div>
+  <div class="indent1"></div>
+</div>
+<!--
+<p>@authority for &lt;languageTerm&gt;, &lt;placeTerm&gt;, and &lt;geographicCode&gt; (and only for these three elements) are defined with controlled lists:</p>
+<p>Controlled list of values for @authority for &lt;languageTerm&gt;
+<ul>
+  <li>rfc3066 <span class="red">&lt;&lt;! This value to be deprecated next version</span></li>
+  <li>iso639-2b</li>
+  <li>iso639-3</li>
+  <li>rfc4646</li>
+  <li>rfc5646</li>
+  <li>rfc3066</li>
+</ul>
+	
+<p>Controlled list of values for @authority for &lt;placeTerm&gt; and &lt;geographicCode&gt;</p>
+<ul>
+  <li>    marcgac  </li>
+  <li>    marccountry  </li>
+  <li>    iso3166  </li>
+</ul>
+	    -->
+<p>
+<h3 id="authorityURI">authorityURI</h3>
+<p>The URI for the authoritative list (as described above for @authority).</p>
+<p>In the following example, <a href="https://www.loc.gov/marc/relators/relaterm.html">https://www.loc.gov/marc/relators/relaterm.html</a> is the URI for the controlled list whose name is&quot;marcrelator&quot;. When @authorityURI is known, it should be supplied rather than @authority.</p>
+<h4>Example</h4>
+<div class="example">
+  <div class="indent1">&lt;role&gt;</div>
+  <div class="indent2">&lt;roleTerm type=&quot;text&quot; <strong>authorityURI=&quot;https://www.loc.gov/marc/relators/relaterm.html&quot;</strong>&gt;author&lt;/roleTerm&gt;</div>
+    <div class="indent2">&lt;roleTerm type=&quot;code&quot; <strong>authorityURI= &quot;https://www.loc.gov/marc/relators/relaterm.html&quot;</strong>&gt;aut&lt;/roleTerm&gt;</div>
+  <div class="indent1">&lt;/role&gt;</div>
+</div>
+<p>
+<h3 id="valueURI">valueURI</h3>
+<p>When the authoritative list is a linked data vocabulary (not so in the above examples) @valueURI can point directly to the term, and the element value is optional (it may be omitted).</p>
+<h4>Example</h4>
+<div class="example">
+  <div class="indent1">&lt;role&gt;</div>
+  <div class="indent2"> &lt;roleTerm <strong>valueURI=&quot;http://id.loc.gov/vocabulary/relators/aut&quot; </strong>/&gt;</div>
+  <div class="indent2"></div>
+  <div class="indent1">&lt;/role&gt;</div>
+  <div class="indent1"></div>
+</div>
+
+<p class="backtotop"><a href="#skip_menu">Top</a></p>
+
+<h2><strong id="docs-internal-guid-2b179765-7fff-dc89-31d5-f4384c31f087">Miscellaneous Attributes</strong></h2>
+<h3 id="displayLabel">displayLabel</h3>
+<p>The value of @displayLabel is text, for display purposes only. &nbsp;It should not be used to supply structured or machine processable information.</p>
+<h4>Example</h4>
+<div class="example">
+  <div class="indent1">&lt;titleInfo type=&quot;alternative&quot; <strong>displayLabel=&quot;Spine title&quot;</strong>&gt;</div>
+  <div class="indent2"> &lt;title&gt;Science and public affairs&lt;/title&gt;</div>
+  <div class="indent2"></div>
+  <div class="indent1">&lt;/titleInfo&gt;</div>
+  <div class="indent1"></div>
+</div>
+<div class="example">
+  <div class="indent1">&lt;targetAudience <strong>displayLabel=&quot;grade level&quot;</strong>&gt;kindergarten&lt;/targetAudience&gt;</div>
+</div>
+<div class="example">
+  <div class="indent1">&lt;classification authority=&quot;lcc&quot;  <strong>displayLabel=&quot;Library of Congress classification&quot;</strong>&gt;ML410.B3&lt;/classification&gt;</div>
+
+</div>
+<p>
+<h3 id="altFormat">altFormat and contentType</h3>
+<p>An element might express its content in plain text, and there may be equivalent content elsewhere using a different encoding, for example HTML. @altFormat is a URI pointing to that content. It applies to elements not easily expressed inside a MODS XML record and are best expressed via HTML or some other format. Optionally, the @contentType attribute may be included with a media-type as its value (e.g. text/html) to indicate the content type of the resource. Where there are multiple alternatives, use @altRepGroup attribute to bind together the related instances.</p>
+<h4>Example</h4>
+<div class="example">
+  <div class="indent1">&lt;abstract <strong>altFormat=&quot;http://xyz.example.org/alternative-markup.html&quot; contentType=&quot;application/xhtml+xml&quot;</strong>&gt; l'histoire d'un cheval et un garçon qui aimait&lt;/abstract&gt;</div>
+</div>
+<p>
+<h3 id="usage">usage</h3>
+<p>@usage values are &quot;primary&quot; and &quot;primaryDisplay&quot;.  &quot;primaryDisplay&rdquo; &nbsp;is deprecated in version 3.8; &ldquo;primary&rdquo; is the only  value that should be used.&nbsp;(&quot;primaryDisplay&rdquo; remains a legal value in  the schema, for compatibility with earlier versions.) usage=&quot;primary&quot; is used for a repeated element to declare that a particular instance of the element is most important. For example, when several URLs for a given location&nbsp;are included, @usage may be used to declare this particular URL to be the most important.</p>
+<h4>Example</h4>
+<div class="example">
+  <div class="indent1">&lt;location&gt; </div>
+  <div class="indent2">&lt;url <strong>usage=&quot;primary&quot;</strong>&gt;  http://digital.library.upenn.edu/women/alleman/gettysburg/gettysburg.html&lt;/url&gt;</div>
+  <div class="indent2">&lt;url&gt;http://example.org/alternativeURL&lt;/url&gt;</div>
+  <div class="indent1">&lt;/location&gt;</div>
+</div>
+<p>
+<h3 id="shareable">shareable</h3>
+<p>@shareable indicates whether the content of the element (e.g. an abstract or table of contents) may be shared. This attribute should be included only if the content may not be shared, in which case the value should be &quot;no&quot;. If the content may be shared, the attribute should be omitted.</p>
+<h4>Example</h4>
+<div class="example">
+  <div class="indent1">&lt;abstract <strong>shareable=&quot;no&quot;</strong>&gt;l'histoire d'un cheval et d’un garçon qui l’aimait&lt;abstract&gt;</div>
+</div>
+<p>
+<h3 id="supplied">supplied</h3>
+<p>@supplied indicates whether the content of the element (e.g. a title) has been supplied from external sources, or from a source other than the ones prescribed by the content standard used. The only value for this attribute is &ldquo;yes&rdquo;.</p>
+<h4>Example</h4>
+<div class="example">
+  <div class="indent1">&lt;titleInfo <strong>supplied=&quot;yes&quot;</strong>&gt;</div>
+  <div class="indent2">&lt;title&gt;Telescope Peak from Zabriskie Point&lt;/title&gt;</div>
+  <div class="indent1">&lt;/titleInfo&gt;</div>
+</div>
+
+<p>
+<h3 id="typeURI">typeURI</h3>
+<p>@typeURI --  contains a URI that uniquely identifies the type. It may be supplied in lieu of or in addition to @type. NOTE: @type is not listed as a common attribute because its definition is different for different elements.&nbsp; @typeURI is a common attribute because this is its definition, wherever it occurs.</p>
+
+</div>
+<h4>Example</h4>
+<div class="example">
+  <div class="indent1">&lt;identifier typeURI=&quot;http://id.loc.gov/vocabulary/identifiers/isbn&quot;&gt;3110145359&lt;/identifier&gt;</div>
+  
+</div>
+
+
+<p class="backtotop"><a href="#skip_menu">Top</a></p>
+<p style="text-align: right">Last Updated: 
+        <!-- #BeginDate format:Am1 -->September 26, 2022<!-- #EndDate -->
+      </p>  
+
+</td>
+</tr> 	
+</table>
+<!-- Begin Footer Table -->
+<table align="center" class="footer" cellpadding="0" cellspacing="0" border="0">
+  <tr valign="top">
+    <td width="439"><div class="sitenav"><a href="//www.loc.gov/">The
+      Library of Congress</a> &gt;&gt; <a href="//www.loc.gov/standards/">Standards</a> &gt;&gt; <a href="/standards/mods/">MODS Official Web Site</a><a href="//www.loc.gov/mods/"></a></div></td>
+    <td width="213"><div class="sitenav"><a href="//www.loc.gov/homepage/legal.html">Legal</a> | <a href="//www.loc.gov/global/disclaim.html">External Link Disclaimer</a></div></td>
+    <td width="108" align="right"><div class="contactus"><a href="/cdn-cgi/l/email-protection#a2ccc6cfd1cde2cecdc18cc5cdd4">Contact Us</a></div></td>
+  </tr>
+</table>
+<!-- End Header Table -->
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>if(window['_satellite']){_satellite.pageBottom();}</script>
+</body>
+</html>
+

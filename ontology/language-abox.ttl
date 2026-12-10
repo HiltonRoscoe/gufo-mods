@@ -1,0 +1,70 @@
+@prefix mods: <https://hiltonroscoe.com/ns/gufo/mods#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/mods#language-abox> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/mods#> , <http://purl.org/nemo/gufo#> ;
+    dc:title "gUFO-MODS and MARCXML examples"@en ;
+    rdfs:comment """
+        Examples and referenced publications. This file does not import XML, XSD, XLink, XSLT, or the citation vocabulary.
+        T2 citation individuals are in citations.ttl.
+        Character data here is an original example, not text copied from a pinned page.
+    """@en .
+
+mods:mods38 a markup:NormativePublication ;
+    rdfs:label "MODS 3.8"@en ;
+    rdfs:comment "The schema dated 16 September 2022 in the pinned schema, with notes of 10 November 2022 and 11 August 2023. The announcement says the schema stays compatible with 3.7. The guidelines index is dated 7 November 2022, the introduction 21 November 2022, and the elements page 2 November 2022."@en ;
+    markup:defines mods:mods38Language .
+
+mods:mods38Language a mods:ModsLanguage ;
+    rdfs:label "MODS 3.8 language"@en .
+
+mods:marcXml12 a markup:NormativePublication ;
+    rdfs:label "MARCXML 1.2"@en ;
+    rdfs:comment "The schema whose change note is dated 21 May 2009. The design and overview pages are dated 2 February 2022. The architecture page is dated 30 December 2004."@en ;
+    markup:defines mods:marcXml12Language .
+
+mods:marcXml12Language a mods:MarcXmlLanguage ;
+    rdfs:label "MARCXML 1.2 language"@en .
+
+mods:marc21Bibliographic a markup:ReferencedPublication ;
+    rdfs:label "MARC 21 bibliographic format"@en ;
+    rdfs:comment "The format MODS is derived from. No ontology is imported. Element correspondence is the conversion event, not a subclass."@en .
+
+mods:iso2709 a markup:ReferencedPublication ;
+    rdfs:label "ISO 2709"@en ;
+    rdfs:comment "The exchange format whose directory lengths are dropped when a record is written as MARCXML. The directory is not an element."@en .
+
+mods:ianaLanguageSubtags a markup:ReferencedPublication ;
+    rdfs:label "IANA Language Subtag Registry"@en ;
+    rdfs:comment "The registry named for xml:lang values. The guidelines do not date an edition. Language tags are not a class."@en .
+
+mods:w3cNoteDatetime a markup:ReferencedPublication ;
+    rdfs:label "W3C NOTE-datetime"@en ;
+    rdfs:comment "The note named for the w3cdtf encoding token. It is not a dated XSD datatype edition. Date literals are not a class."@en .
+
+mods:mets a markup:ReferencedPublication ;
+    rdfs:label "METS"@en ;
+    rdfs:comment "An example host that may carry a MODS or MARCXML record. METS is not a requirement of either record and is not imported."@en .
+
+mods:sampleRecord a mods:ModsRecord ;
+    rdfs:label "sample MODS record"@en ;
+    mods:hasModsElement mods:sampleTitle ;
+    mods:hasRecordInfo mods:sampleRecordInfo .
+
+mods:sampleTitle a mods:titleInfo ;
+    rdfs:label "sample title"@en .
+
+mods:sampleRecordInfo a mods:recordInfo ;
+    rdfs:label "sample record information"@en .
+
+mods:sampleLeader a mods:MarcLeader ;
+    rdfs:label "sample leader"@en .
+
+mods:sampleLeaderText a mods:FieldText ;
+    rdfs:label "sample leader text"@en ;
+    mods:fieldText "00000" ;
+    gufo:inheresIn mods:sampleLeader .

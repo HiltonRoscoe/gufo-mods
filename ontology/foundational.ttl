@@ -1,0 +1,32 @@
+@prefix mods: <https://hiltonroscoe.com/ns/gufo/mods#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix dct: <http://purl.org/dc/terms/> .
+
+<https://hiltonroscoe.com/ns/gufo/mods#> a owl:Ontology ;
+    owl:imports <http://purl.org/nemo/gufo#> , <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    dc:title "gUFO-MODS and MARCXML spine"@en ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/legalcode> ;
+    rdfs:comment """
+        Phase 1 spine. gUFO and markup are imported. No other ontology is imported.
+        No domain class is declared here. Domain classes are in language.ttl.
+        Reference decisions are in that module comment and in docs/clause-map.md.
+        XML, XSD, XLink, and XSLT are cited, not imported, because the guidelines
+        do not date the editions those ontologies model. alignsWith is not used
+        in this file. Do not add a gufo:Kind of gufo:Object to give the spine a class.
+        Publication, formal language, and alignsWith stay in
+        https://hiltonroscoe.com/ns/gufo/markup#.
+        mods:specQuote is declared for local fidelity checks and must stay unused.
+        Clause numbers use https://hiltonroscoe.com/ns/gufo/coverage#clauseNumber, declared below.
+        The ontology is CC BY 4.0.
+    """@en .
+
+mods:specQuote a owl:AnnotationProperty ;
+    rdfs:label "specification quotation"@en ;
+    rdfs:comment "Local fidelity annotation. Committed files contain zero triples of this property."@en .
+
+# Shared coverage vocabulary. Declared here so this module is OWL 2 DL.
+# This module does not import https://hiltonroscoe.com/ns/gufo/coverage#.
+cov:clauseNumber a owl:AnnotationProperty .
